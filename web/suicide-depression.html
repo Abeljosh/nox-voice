@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Suicide & Depression — Troubled Soul</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--purple:#8b5cf6;--blue:#3b82f6;--green:#10b981;--pink:#ec4899;--red:#ef4444;--warm:#f59e0b}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.7}
+
+/* Header */
+.header{
+    padding:40px 20px;text-align:center;
+    background:linear-gradient(180deg,rgba(139,92,246,0.06) 0%,transparent 100%);
+    border-bottom:1px solid var(--border);
+}
+.header .back{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:1px}
+.header .back:hover{color:var(--purple)}
+.header h1{font-size:28px;font-weight:300;margin:16px 0 8px;letter-spacing:-0.5px}
+.header p{color:var(--dim);font-size:13px;max-width:500px;margin:0 auto}
+
+/* Crisis bar */
+.crisis{
+    max-width:800px;margin:20px auto;padding:16px 20px;
+    background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);
+    border-radius:8px;display:flex;align-items:center;gap:12px;
+}
+.crisis .icon{font-size:24px}
+.crisis .text{font-size:12px;line-height:1.6}
+.crisis .text strong{color:var(--red)}
+.crisis .text a{color:var(--purple);text-decoration:none;font-weight:600}
+
+/* Content */
+.content{max-width:800px;margin:0 auto;padding:24px 20px 60px}
+
+/* Section */
+.section{margin-bottom:40px}
+.section h2{
+    font-size:16px;font-weight:600;margin-bottom:16px;
+    padding-bottom:8px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:8px;
+}
+.section h2 .emoji{font-size:18px}
+.section h3{font-size:13px;font-weight:600;margin:20px 0 8px;color:var(--purple)}
+.section p{font-size:13px;color:var(--dim);margin-bottom:12px}
+.section ul{padding-left:20px;margin-bottom:12px}
+.section li{font-size:13px;color:var(--dim);margin-bottom:6px}
+.section li strong{color:var(--text)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0}
+.card{
+    background:#0d0d0d;border:1px solid var(--border);border-radius:6px;
+    padding:14px;transition:border-color .2s;
+}
+.card:hover{border-color:#222}
+.card h4{font-size:12px;font-weight:600;margin-bottom:6px}
+.card p{font-size:11px;color:var(--dim);line-height:1.5}
+
+/* Hotlines table */
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{text-align:left;padding:8px 12px;font-size:10px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;font-size:12px;border-bottom:1px solid #111}
+td a{color:var(--purple);text-decoration:none}
+
+/* Warning box */
+.warning{
+    background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.2);
+    border-radius:6px;padding:14px;margin:12px 0;
+}
+.warning .title{font-size:11px;font-weight:600;color:var(--warm);letter-spacing:1px;margin-bottom:6px}
+
+/* Info box */
+.info{
+    background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.2);
+    border-radius:6px;padding:14px;margin:12px 0;
+}
+.info .title{font-size:11px;font-weight:600;color:var(--blue);letter-spacing:1px;margin-bottom:6px}
+
+/* Green box */
+.positive{
+    background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);
+    border-radius:6px;padding:14px;margin:12px 0;
+}
+.positive .title{font-size:11px;font-weight:600;color:var(--green);letter-spacing:1px;margin-bottom:6px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center}
+.stat .num{font-size:24px;font-weight:700;color:var(--red)}
+.stat .label{font-size:10px;color:var(--dim);margin-top:4px}
+
+/* Footer */
+.footer{
+    text-align:center;padding:30px 20px;
+    border-top:1px solid var(--border);
+    font-size:10px;color:#333;letter-spacing:1px;
+}
+.footer a{color:var(--purple);text-decoration:none}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/soul" class="back">← Back to Troubled Soul</a>
+    <h1>Understanding Suicide & Depression</h1>
+    <p>Knowledge is power. Understanding these struggles is the first step toward healing — for yourself or someone you love.</p>
+</div>
+
+<div class="crisis">
+    <div class="icon">🆘</div>
+    <div class="text">
+        <strong>If you or someone you know is in immediate danger:</strong><br>
+        Call <a href="tel:988">988</a> (Suicide & Crisis Lifeline) • Text <strong>HOME</strong> to <a href="sms:741741">741741</a> (Crisis Text Line) • Call <a href="tel:911">911</a> • Go to your nearest emergency room. <strong>You are not alone. You matter.</strong>
+    </div>
+</div>
+
+<div class="content">
+
+<!-- Statistics -->
+<div class="section">
+    <h2><span class="emoji">📊</span> The Reality: Statistics</h2>
+    <div class="stats">
+        <div class="stat"><div class="num">800K</div><div class="label">People die by suicide globally each year</div></div>
+        <div class="stat"><div class="num">#2</div><div class="label">Leading cause of death ages 15-29</div></div>
+        <div class="stat"><div class="num">280M+</div><div class="label">People worldwide have depression</div></div>
+        <div class="stat"><div class="num">1 in 5</div><div class="label">US adults experience mental illness yearly</div></div>
+        <div class="stat"><div class="num">50%</div><div class="label">Of mental health conditions begin by age 14</div></div>
+        <div class="stat"><div class="num">60%</div><div class="label">Of adults with depression don't receive treatment</div></div>
+    </div>
+    <p>Source: WHO, NIMH, AFSP — Suicide and depression are global health crises, but they are treatable and preventable.</p>
+</div>
+
+<!-- What is Depression -->
+<div class="section">
+    <h2><span class="emoji">🌧️</span> What Is Depression?</h2>
+    <p>Depression (Major Depressive Disorder) is a common and serious medical illness that negatively affects how you feel, think, and act. It's not a weakness or something you can "snap out of." It's a real condition involving changes in brain chemistry.</p>
+
+    <h3>Types of Depression</h3>
+    <div class="cards">
+        <div class="card">
+            <h4>Major Depressive Disorder</h4>
+            <p>Persistent feelings of sadness and loss of interest. Episodes last at least 2 weeks and interfere with daily life.</p>
+        </div>
+        <div class="card">
+            <h4>Persistent Depressive Disorder</h4>
+            <p>Dysthymia — a milder but chronic form lasting 2+ years. You may function but feel joyless.</p>
+        </div>
+        <div class="card">
+            <h4>Bipolar Disorder</h4>
+            <p>Alternating episodes of depression and mania (extreme highs). Formerly called manic depression.</p>
+        </div>
+        <div class="card">
+            <h4>Seasonal Affective Disorder</h4>
+            <p>SAD — depression related to changes in seasons, typically starting in fall and lasting through winter.</p>
+        </div>
+        <div class="card">
+            <h4>Postpartum Depression</h4>
+            <p>Depression during or after pregnancy. More severe than "baby blues." Affects 1 in 7 new mothers.</p>
+        </div>
+        <div class="card">
+            <h4>Psychotic Depression</h4>
+            <p>Severe depression accompanied by psychosis — delusions or hallucinations, often with dark themes.</p>
+        </div>
+    </div>
+
+    <h3>Symptoms</h3>
+    <div class="warning">
+        <div class="title">EMOTIONAL SYMPTOMS</div>
+        <ul>
+            <li><strong>Persistent sadness</strong> — feeling empty, hopeless, or tearful</li>
+            <li><strong>Loss of interest</strong> — no pleasure in activities you once enjoyed</li>
+            <li><strong>Irritability</strong> — frustration, anger, or restlessness over small things</li>
+            <li><strong>Feelings of worthlessness</strong> — excessive guilt, self-blame, harsh self-criticism</li>
+            <li><strong>Hopelessness</strong> — belief that nothing will ever get better</li>
+            <li><strong>Emotional numbness</strong> — feeling nothing at all</li>
+        </ul>
+    </div>
+    <div class="info">
+        <div class="title">PHYSICAL SYMPTOMS</div>
+        <ul>
+            <li><strong>Fatigue</strong> — even small tasks feel exhausting</li>
+            <li><strong>Sleep changes</strong> — insomnia or sleeping too much</li>
+            <li><strong>Appetite changes</strong> — weight loss or gain</li>
+            <li><strong>Body aches</strong> — headaches, back pain, digestive problems</li>
+            <li><strong>Movement changes</strong> — restlessness or slowed speech/movement</li>
+            <li><strong>Concentration issues</strong> — difficulty thinking, remembering, making decisions</li>
+        </ul>
+    </div>
+    <div class="warning">
+        <div class="title">BEHAVIORAL SYMPTOMS</div>
+        <ul>
+            <li><strong>Withdrawal</strong> — isolating from friends and family</li>
+            <li><strong>Neglecting responsibilities</strong> — work, school, self-care</li>
+            <li><strong>Substance use</strong> — alcohol or drugs to cope</li>
+            <li><strong>Self-harm</strong> — cutting, burning, or other deliberate injury</li>
+            <li><strong>Reckless behavior</strong> — dangerous driving, unsafe sex, etc.</li>
+            <li><strong>Giving away possessions</strong> — putting affairs in order</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Suicide Warning Signs -->
+<div class="section">
+    <h2><span class="emoji">⚠️</span> Suicide Warning Signs</h2>
+    <p>Most people who are suicidal show warning signs. Learning to recognize them can save a life.</p>
+
+    <div class="warning">
+        <div class="title">VERBAL SIGNS — TAKE THESE SERIOUSLY</div>
+        <ul>
+            <li>"I want to kill myself"</li>
+            <li>"I wish I were dead"</li>
+            <li>"I'm going to end it all"</li>
+            <li>"I wish I hadn't been born"</li>
+            <li>"I'm a burden to everyone"</li>
+            <li>"You won't have to worry about me much longer"</li>
+            <li>"I have no reason to live"</li>
+            <li>"I just want the pain to stop"</li>
+        </ul>
+    </div>
+
+    <h3>The IS PATH WARM Mnemonic</h3>
+    <div class="cards">
+        <div class="card"><h4>I — Ideation</h4><p>Thinking about or talking about suicide</p></div>
+        <div class="card"><h4>S — Substance Abuse</h4><p>Increased alcohol or drug use</p></div>
+        <div class="card"><h4>P — Purposelessness</h4><p>No reason to live, no sense of purpose</p></div>
+        <div class="card"><h4>A — Anxiety</h4><p>Agitation, insomnia, mood swings</p></div>
+        <div class="card"><h4>T — Trapped</h4><p>Feeling there's no way out</p></div>
+        <div class="card"><h4>H — Hopelessness</h4><p>Belief that things will never improve</p></div>
+        <div class="card"><h4>W — Withdrawal</h4><p>Isolating from friends, family, society</p></div>
+        <div class="card"><h4>A — Anger</h4><p>Uncontrolled rage, seeking revenge</p></div>
+        <div class="card"><h4>R — Recklessness</h4><p>Taking unnecessary risks</p></div>
+        <div class="card"><h4>M — Mood Changes</h4><p>Dramatic shifts in mood</p></div>
+    </div>
+
+    <h3>Risk Factors</h3>
+    <div class="info">
+        <div class="title">FACTORS THAT INCREASE RISK</div>
+        <ul>
+            <li><strong>Previous suicide attempt</strong> — strongest predictor</li>
+            <li><strong>Mental health conditions</strong> — depression, bipolar, PTSD, schizophrenia</li>
+            <li><strong>Substance abuse</strong> — alcohol and drug use disorders</li>
+            <li><strong>Family history</strong> — suicide or mental illness in family</li>
+            <li><strong>Chronic pain</strong> — long-term illness or disability</li>
+            <li><strong>Recent loss</strong> — death, breakup, job loss, financial crisis</li>
+            <li><strong>Isolation</strong> — lack of social support</li>
+            <li><strong>Bullying/harassment</strong> — including cyberbullying</li>
+            <li><strong>Exposure to suicide</strong> — knowing someone who died by suicide</li>
+            <li><strong>Access to lethal means</strong> — firearms, medications</li>
+            <li><strong>Identifying as LGBTQ+</strong> — especially without family acceptance</li>
+            <li><strong>Trauma/abuse</strong> — childhood abuse, sexual assault, domestic violence</li>
+        </ul>
+    </div>
+</div>
+
+<!-- What to Do -->
+<div class="section">
+    <h2><span class="emoji">💬</span> How to Help Someone Who Is Suicidal</h2>
+
+    <div class="positive">
+        <div class="title">DO — THESE THINGS HELP</div>
+        <ul>
+            <li><strong>Ask directly</strong> — "Are you thinking about suicide?" Asking does NOT plant the idea</li>
+            <li><strong>Listen without judgment</strong> — let them talk, don't interrupt or argue</li>
+            <li><strong>Take it seriously</strong> — every threat of suicide should be taken seriously</li>
+            <li><strong>Express concern</strong> — "I care about you and I want to help"</li>
+            <li><strong>Stay with them</strong> — don't leave them alone if they're in immediate danger</li>
+            <li><strong>Remove lethal means</strong> — firearms, medications, sharp objects</li>
+            <li><strong>Call for help</strong> — 988 Lifeline, 911, or take them to the ER</li>
+            <li><strong>Follow up</strong> — check in regularly after a crisis</li>
+            <li><strong>Encourage professional help</strong> — therapy, medication, support groups</li>
+            <li><strong>Take care of yourself</strong> — supporting someone suicidal is emotionally draining</li>
+        </ul>
+    </div>
+
+    <div class="warning">
+        <div class="title">DON'T — THESE THINGS HURT</div>
+        <ul>
+            <li><strong>Don't dismiss it</strong> — "You're just looking for attention" is dangerous</li>
+            <li><strong>Don't dare them</strong> — "You wouldn't really do it" can trigger action</li>
+            <li><strong>Don't debate</strong> — don't argue about whether life is worth living</li>
+            <li><strong>Don't lecture</strong> — avoid "you have so much to live for" speeches</li>
+            <li><strong>Don't promise secrecy</strong> — you may need to tell someone to save their life</li>
+            <li><strong>Don't blame</strong> — "How could you do this to your family?" adds guilt</li>
+            <li><strong>Don't offer simple solutions</strong> — "Just think positive" minimizes their pain</li>
+            <li><strong>Don't challenge</strong> — "Go ahead then" is never acceptable</li>
+        </ul>
+    </div>
+
+    <h3>How to Start the Conversation</h3>
+    <div class="cards">
+        <div class="card"><h4>"I've noticed you've been going through a lot. How are you really doing?"</h4><p>Opens the door without being confrontational</p></div>
+        <div class="card"><h4>"I care about you. Are you thinking about suicide?"</h4><p>Direct, caring, and removes the stigma</p></div>
+        <div class="card"><h4>"I'm here for you. You don't have to go through this alone."</h4><p>Offers presence without trying to fix</p></div>
+        <div class="card"><h4>"How can I support you right now?"</h4><p>Gives them agency and control</p></div>
+    </div>
+</div>
+
+<!-- Depression Treatment -->
+<div class="section">
+    <h2><span class="emoji">💊</span> Treatment for Depression</h2>
+    <p>Depression is one of the most treatable mental health conditions. Up to 90% of people respond well to treatment.</p>
+
+    <h3>Therapy</h3>
+    <div class="cards">
+        <div class="card">
+            <h4>Cognitive Behavioral Therapy (CBT)</h4>
+            <p>Identifies and changes negative thought patterns. Most researched and effective therapy for depression.</p>
+        </div>
+        <div class="card">
+            <h4>Dialectical Behavior Therapy (DBT)</h4>
+            <p>Combines CBT with mindfulness. Originally for borderline personality disorder, now used for depression.</p>
+        </div>
+        <div class="card">
+            <h4>Interpersonal Therapy (IPT)</h4>
+            <p>Focuses on improving relationships and communication to reduce depression.</p>
+        </div>
+        <div class="card">
+            <h4>Psychodynamic Therapy</h4>
+            <p>Explores unconscious patterns and past experiences that contribute to current depression.</p>
+        </div>
+        <div class="card">
+            <h4>EMDR</h4>
+            <p>Eye Movement Desensitization and Reprocessing — especially effective for trauma-related depression.</p>
+        </div>
+        <div class="card">
+            <h4>Group Therapy</h4>
+            <p>Sharing with others who understand. Reduces isolation and provides peer support.</p>
+        </div>
+    </div>
+
+    <h3>Medication</h3>
+    <div class="info">
+        <div class="title">TYPES OF ANTIDEPRESSANTS</div>
+        <ul>
+            <li><strong>SSRIs</strong> (Selective Serotonin Reuptake Inhibitors) — Prozac, Zoloft, Lexapro. First-line treatment, fewer side effects.</li>
+            <li><strong>SNRIs</strong> (Serotonin-Norepinephrine Reuptake Inhibitors) — Cymbalta, Effexor. Good for depression with pain/fatigue.</li>
+            <li><strong>NDRIs</strong> (Norepinephrine-Dopamine Reuptake Inhibitors) — Wellbutrin. Good for low energy and motivation.</li>
+            <li><strong>Tricyclics</strong> — Older class, effective but more side effects. Used when SSRIs don't work.</li>
+            <li><strong>MAOIs</strong> — Oldest class, very effective but dietary restrictions. Last resort.</li>
+            <li><strong>Atypical antidepressants</strong> — Trazodone, Remeron. Work differently, often used as add-ons.</li>
+        </ul>
+    </div>
+    <p><strong>Important:</strong> Medication takes 4-6 weeks to reach full effect. Don't stop without consulting your doctor. Side effects often improve over time.</p>
+
+    <h3>Other Treatments</h3>
+    <div class="cards">
+        <div class="card">
+            <h4>TMS (Transcranial Magnetic Stimulation)</h4>
+            <p>Non-invasive brain stimulation. For treatment-resistant depression. No anesthesia needed.</p>
+        </div>
+        <div class="card">
+            <h4>ECT (Electroconvulsive Therapy)</h4>
+            <p>Modern, safe, and effective for severe depression. Done under anesthesia. Last resort but highly effective.</p>
+        </div>
+        <div class="card">
+            <h4>Ketamine / Spravato</h4>
+            <p>Rapid-acting for treatment-resistant depression. Given in clinical settings. Can work within hours.</p>
+        </div>
+        <div class="card">
+            <h4>Psilocybin Therapy</h4>
+            <p>Emerging research shows promise. Being studied for treatment-resistant depression. Not yet widely available.</p>
+        </div>
+    </div>
+
+    <h3>Lifestyle Changes That Help</h3>
+    <div class="positive">
+        <div class="title">EVIDENCE-BASED SELF-CARE</div>
+        <ul>
+            <li><strong>Exercise</strong> — 30 min/day, 3-5x/week. As effective as medication for mild-moderate depression.</li>
+            <li><strong>Sleep hygiene</strong> — consistent schedule, dark room, no screens before bed.</li>
+            <li><strong>Nutrition</strong> — Mediterranean diet linked to lower depression. Omega-3s, B vitamins, vitamin D.</li>
+            <li><strong>Social connection</strong> — even small interactions help. Isolation worsens depression.</li>
+            <li><strong>Mindfulness/meditation</strong> — 10 min/day reduces rumination and anxiety.</li>
+            <li><strong>Limit alcohol</strong> — alcohol is a depressant. It worsens symptoms.</li>
+            <li><strong>Sunlight</strong> — 15-20 min of morning light helps regulate mood.</li>
+            <li><strong>Journaling</strong> — writing about emotions reduces their intensity.</li>
+            <li><strong>Routine</strong> — structure provides stability when everything feels chaotic.</li>
+            <li><strong>Small goals</strong> — accomplish one small thing each day. Build momentum.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Helping Yourself -->
+<div class="section">
+    <h2><span class="emoji">🌿</span> If You're Struggling Right Now</h2>
+
+    <div class="positive">
+        <div class="title">IMMEDIATE THINGS YOU CAN DO</div>
+        <ul>
+            <li><strong>Breathe</strong> — 4-7-8: Inhale 4 sec, hold 7 sec, exhale 8 sec. Repeat 4 times.</li>
+            <li><strong>Ground yourself</strong> — 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste.</li>
+            <li><strong>Call someone</strong> — anyone. Friend, family, hotline. You don't have to be alone.</li>
+            <li><strong>Move your body</strong> — walk, stretch, dance. Movement changes brain chemistry.</li>
+            <li><strong>Cold water</strong> — splash your face or hold ice. Activates the dive reflex, calms your nervous system.</li>
+            <li><strong>Write it down</strong> — get the thoughts out of your head and onto paper.</li>
+            <li><strong>Wait</strong> — suicidal feelings are temporary. They will pass. Give it time.</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <div class="title">THINGS TO REMEMBER</div>
+        <ul>
+            <li><strong>Depression lies.</strong> It tells you things will never get better. That's the illness talking, not reality.</li>
+            <li><strong>You are not a burden.</strong> The people who love you would rather help you than lose you.</li>
+            <li><strong>Recovery is not linear.</strong> Bad days don't erase progress. Setbacks are part of healing.</li>
+            <li><strong>Asking for help is strength.</strong> It takes courage to say "I'm not okay."</li>
+            <li><strong>You've survived 100% of your worst days.</strong> That's a perfect track record.</li>
+            <li><strong>Your pain is valid.</strong> You don't need to justify your feelings to anyone.</li>
+            <li><strong>It's okay to not be okay.</strong> You don't have to pretend.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- For Loved Ones -->
+<div class="section">
+    <h2><span class="emoji">❤️</span> For Family & Friends</h2>
+    <p>Supporting someone with depression or suicidal thoughts is hard. Your feelings matter too.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h4>Don't Fix — Listen</h4>
+            <p>You can't cure their depression. But you can be present. Sometimes that's enough.</p>
+        </div>
+        <div class="card">
+            <h4>Set Boundaries</h4>
+            <p>You can't pour from an empty cup. Take care of yourself too. It's not selfish — it's necessary.</p>
+        </div>
+        <div class="card">
+            <h4>Educate Yourself</h4>
+            <p>Understanding depression helps you respond with compassion instead of frustration.</p>
+        </div>
+        <div class="card">
+            <h4>Be Patient</h4>
+            <p>Recovery takes time. Don't pressure them to "get better" on your timeline.</p>
+        </div>
+    </div>
+
+    <h3>Support Resources for Caregivers</h3>
+    <ul>
+        <li><strong>NAMI Family Support Groups</strong> — nami.org/support-education</li>
+        <li><strong>DBSA Friends & Family</strong> — dbsalliance.org</li>
+        <li><strong>Caregiver Action Network</strong> — caregiveraction.org</li>
+        <li><strong>Therapy for yourself</strong> — supporting someone suicidal is traumatic. Get help.</li>
+    </ul>
+</div>
+
+<!-- Hotlines -->
+<div class="section">
+    <h2><span class="emoji">📞</span> Crisis Hotlines & Resources</h2>
+
+    <table>
+        <thead><tr><th>Resource</th><th>Contact</th><th>Details</th></tr></thead>
+        <tbody>
+            <tr><td><strong>988 Suicide & Crisis Lifeline</strong></td><td><a href="tel:988">Call/Text 988</a></td><td>24/7, free, confidential. US.</td></tr>
+            <tr><td><strong>Crisis Text Line</strong></td><td>Text <strong>HOME</strong> to <a href="sms:741741">741741</a></td><td>24/7 text-based crisis support. US, UK, CA.</td></tr>
+            <tr><td><strong>Trevor Project</strong></td><td><a href="tel:18664887386">1-866-488-7386</a></td><td>LGBTQ+ youth crisis support. Text START to 678-678.</td></tr>
+            <tr><td><strong>Veterans Crisis Line</strong></td><td><a href="tel:988">988 then press 1</a></td><td>For veterans and their families.</td></tr>
+            <tr><td><strong>SAMHSA Helpline</strong></td><td><a href="tel:18006624357">1-800-662-4357</a></td><td>Substance abuse and mental health referrals.</td></tr>
+            <tr><td><strong>NAMI Helpline</strong></td><td><a href="tel:18009506264">1-800-950-6264</a></td><td>Mental health info and referrals.</td></tr>
+            <tr><td><strong>Trans Lifeline</strong></td><td><a href="tel:18775658860">1-877-565-8860</a></td><td>By and for transgender people.</td></tr>
+            <tr><td><strong>Childhelp</strong></td><td><a href="tel:18004224453">1-800-422-4453</a></td><td>Child abuse hotline.</td></tr>
+            <tr><td><strong>Domestic Violence Hotline</strong></td><td><a href="tel:18007997233">1-800-799-7233</a></td><td>24/7 domestic violence support.</td></tr>
+            <tr><td><strong>International Association for Suicide Prevention</strong></td><td><a href="https://www.iasp.info/resources/Crisis_Centres/" target="_blank">iasp.info</a></td><td>Global crisis centers directory.</td></tr>
+            <tr><td><strong>Befrienders Worldwide</strong></td><td><a href="https://www.befrienders.org/" target="_blank">befrienders.org</a></td><td>International emotional support.</td></tr>
+            <tr><td><strong>Crisis Services Canada</strong></td><td><a href="tel:18334564566">1-833-456-4566</a></td><td>24/7 suicide crisis support. Canada.</td></tr>
+            <tr><td><strong>Samaritans</strong></td><td><a href="tel:116123">116 123</a></td><td>24/7 emotional support. UK & Ireland.</td></tr>
+            <tr><td><strong>Lifeline Australia</strong></td><td><a href="tel:131114">13 11 14</a></td><td>24/7 crisis support. Australia.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Myths vs Facts -->
+<div class="section">
+    <h2><span class="emoji">🔍</span> Myths vs. Facts</h2>
+    <div class="cards">
+        <div class="card">
+            <h4>Myth: "People who talk about suicide won't do it"</h4>
+            <p><strong>Fact:</strong> Most people who die by suicide gave warning signs. Always take talk of suicide seriously.</p>
+        </div>
+        <div class="card">
+            <h4>Myth: "Suicide is selfish"</h4>
+            <p><strong>Fact:</strong> Suicidal people are in unbearable pain and often believe they're a burden. It's not about selfishness.</p>
+        </div>
+        <div class="card">
+            <h4>Myth: "Depression is just sadness"</h4>
+            <p><strong>Fact:</strong> Depression involves changes in brain chemistry. It's a medical condition, not a choice.</p>
+        </div>
+        <div class="card">
+            <h4>Myth: "You can just snap out of it"</h4>
+            <p><strong>Fact:</strong> Depression requires treatment. Telling someone to "cheer up" is like telling someone with a broken leg to walk.</p>
+        </div>
+        <div class="card">
+            <h4>Myth: "Only certain types of people get depressed"</h4>
+            <p><strong>Fact:</strong> Depression affects all ages, genders, races, and income levels. It doesn't discriminate.</p>
+        </div>
+        <div class="card">
+            <h4>Myth: "Asking about suicide plants the idea"</h4>
+            <p><strong>Fact:</strong> Research shows asking about suicide reduces risk by providing relief and opening communication.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Books & Resources -->
+<div class="section">
+    <h2><span class="emoji">📚</span> Recommended Reading & Resources</h2>
+    <div class="cards">
+        <div class="card"><h4>"Reasons to Stay Alive" — Matt Haig</h4><p>A memoir about surviving depression. Honest, hopeful, and relatable.</p></div>
+        <div class="card"><h4>"The Noonday Demon" — Andrew Solomon</h4><p>Comprehensive exploration of depression. Winner of the National Book Award.</p></div>
+        <div class="card"><h4>"Lost Connections" — Johann Hari</h4><p>Challenges the chemical imbalance theory. Explores social causes of depression.</p></div>
+        <div class="card"><h4>"Feeling Good" — David Burns</h4><p>CBT-based self-help classic. Practical exercises for changing negative thinking.</p></div>
+        <div class="card"><h4>"Man's Search for Meaning" — Viktor Frankl</h4><p>A psychiatrist's account of surviving the Holocaust. Finding purpose in suffering.</p></div>
+        <div class="card"><h4>"The Body Keeps the Score" — Bessel van der Kolk</h4><p>How trauma affects the body and mind. Groundbreaking work on healing.</p></div>
+    </div>
+
+    <h3>Apps & Tools</h3>
+    <div class="cards">
+        <div class="card"><h4>Calm / Headspace</h4><p>Guided meditation and sleep stories. Free tiers available.</p></div>
+        <div class="card"><h4>Woebot</h4><p>AI chatbot based on CBT. Free. Available on iOS and Android.</p></div>
+        <div class="card"><h4>Daylio</h4><p>Mood tracker. Helps identify patterns and triggers.</p></div>
+        <div class="card"><h4>7 Cups</h4><p>Free online therapy and emotional support from trained listeners.</p></div>
+    </div>
+</div>
+
+<!-- Final message -->
+<div class="section">
+    <h2><span class="emoji">✨</span> A Final Word</h2>
+    <div class="positive">
+        <div class="title">YOU MATTER</div>
+        <p>If you've read this far, I want you to know something: <strong>you are not broken.</strong> You are human, carrying a weight that many people cannot see. That doesn't make it less real.</p>
+        <p>Depression tells you lies. It says you're alone, that no one cares, that things will never improve. <strong>Those are lies.</strong></p>
+        <p>You deserve help. You deserve to feel better. You deserve to live.</p>
+        <p>Please reach out. To anyone. A friend, a family member, a therapist, a hotline stranger. <strong>You don't have to do this alone.</strong></p>
+        <p style="margin-top:12px;font-style:italic">"The world is full of magic things, patiently waiting for our senses to grow sharper." — W.B. Yeats</p>
+    </div>
+</div>
+
+</div>
+
+<div class="footer">
+    <a href="/soul">← Back to Troubled Soul</a><br><br>
+    TROUBLED SOUL • YOU ARE NOT ALONE • YOU ARE ENOUGH<br>
+    <span style="color:#222">If you are in crisis, please call 988 or text HOME to 741741</span>
+</div>
+
+</body>
+</html>

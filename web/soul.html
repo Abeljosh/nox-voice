@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troubled Soul</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--purple:#8b5cf6;--blue:#3b82f6;--green:#10b981;--pink:#ec4899;--warm:#f59e0b}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
+
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px 40px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,0.08) 0%,transparent 60%)}
+.hero .icon{font-size:48px;margin-bottom:16px;opacity:0.8}
+.hero h1{font-size:36px;font-weight:300;letter-spacing:-1px;margin-bottom:8px;background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--dim);font-size:14px;max-width:400px;line-height:1.6}
+
+.search-wrap{max-width:560px;width:100%;margin:24px auto 0;position:relative}
+.search-wrap input{width:100%;background:#111;border:1px solid var(--border);border-radius:24px;padding:14px 20px;font-size:14px;color:var(--text);font-family:inherit;outline:none;transition:all .3s}
+.search-wrap input:focus{border-color:var(--purple);box-shadow:0 0 20px rgba(139,92,246,0.1)}
+.search-wrap input::placeholder{color:#333}
+.search-wrap .ac{position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid var(--border);border-radius:0 0 12px 12px;display:none;z-index:10;margin-top:-1px}
+.search-wrap .ac.show{display:block}
+.search-wrap .ac-item{padding:10px 20px;font-size:12px;cursor:pointer;transition:background .15s}
+.search-wrap .ac-item:hover{background:#0d0d0d;color:var(--purple)}
+
+.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px auto;max-width:560px}
+.cat{background:#111;border:1px solid var(--border);border-radius:20px;padding:8px 16px;font-size:12px;color:var(--dim);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.cat:hover{border-color:var(--purple);color:var(--text)}
+.cat.active{border-color:var(--purple);color:var(--purple);background:rgba(139,92,246,0.05)}
+.cat .emoji{font-size:14px}
+
+.results{max-width:700px;margin:0 auto;padding:20px}
+.result{background:#0d0d0d;border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px;transition:all .2s;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.result:hover{border-color:#222}
+.result .source{font-size:10px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.result h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.result h3 a{color:var(--text);text-decoration:none}
+.result h3 a:hover{color:var(--purple)}
+.result p{font-size:12px;color:var(--dim);line-height:1.6}
+.result .tags{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.result .tag{font-size:9px;padding:2px 8px;border:1px solid var(--border);border-radius:10px;color:var(--dim)}
+
+.section{max-width:700px;margin:0 auto 24px}
+.section h2{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-left:4px}
+.section .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.section .card{background:#0d0d0d;border:1px solid var(--border);border-radius:8px;padding:14px;transition:all .2s;cursor:pointer}
+.section .card:hover{border-color:var(--purple);transform:translateY(-2px)}
+.section .card .emoji{font-size:24px;margin-bottom:8px}
+.section .card h3{font-size:12px;font-weight:600;margin-bottom:4px}
+.section .card p{font-size:11px;color:var(--dim);line-height:1.5}
+
+.crisis{max-width:700px;margin:0 auto 20px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.crisis .icon{font-size:20px;flex-shrink:0}
+.crisis .text{font-size:12px;color:var(--dim);line-height:1.5}
+.crisis .text strong{color:#ef4444}
+.crisis .text a{color:var(--purple);text-decoration:none}
+
+.quote{max-width:700px;margin:0 auto 24px;background:rgba(139,92,246,0.03);border:1px solid rgba(139,92,246,0.1);border-radius:8px;padding:20px;text-align:center}
+.quote .text{font-size:14px;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:8px}
+.quote .author{font-size:11px;color:var(--dim)}
+
+.footer{text-align:center;padding:40px 20px;font-size:10px;color:#333;letter-spacing:1px}
+
+.btn{background:var(--purple);border:none;border-radius:20px;padding:10px 24px;color:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:0.5px}
+.btn:hover{opacity:0.8;transform:translateY(-1px)}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="icon">🌿</div>
+    <h1>Troubled Soul</h1>
+    <p>A safe space to find peace, understanding, and answers. You are not alone.</p>
+    <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="What's on your mind?" autocomplete="off">
+        <div class="ac" id="ac"></div>
+    </div>
+    <div style="margin-top:12px">
+        <button class="btn" id="searchBtn">Search</button>
+    </div>
+    <div class="cats">
+        <div class="cat active" data-cat="all" onclick="filterCat('all',this)">🔮 All</div>
+        <div class="cat" data-cat="anxiety" onclick="filterCat('anxiety',this)">🌊 Anxiety</div>
+        <div class="cat" data-cat="depression" onclick="filterCat('depression',this)">🌧️ Depression</div>
+        <div class="cat" data-cat="loneliness" onclick="filterCat('loneliness',this)">🤍 Loneliness</div>
+        <div class="cat" data-cat="stress" onclick="filterCat('stress',this)">⚡ Stress</div>
+        <div class="cat" data-cat="grief" onclick="filterCat('grief',this)">🕊️ Grief</div>
+        <div class="cat" data-cat="self-worth" onclick="filterCat('self-worth',this)">✨ Self-Worth</div>
+        <div class="cat" data-cat="sleep" onclick="filterCat('sleep',this)">🌙 Sleep</div>
+    </div>
+</div>
+
+<div class="crisis">
+    <div class="icon">🆘</div>
+    <div class="text">
+        <strong>If you're in crisis:</strong> Call/text <a href="tel:988">988</a> (Suicide & Crisis Lifeline) or text <strong>HOME</strong> to <a href="sms:741741">741741</a> (Crisis Text Line). You matter.
+    </div>
+</div>
+
+<div class="quote" id="quote">
+    <div class="text">"The wound is the place where the Light enters you."</div>
+    <div class="author">— Rumi</div>
+</div>
+
+<div class="section" id="featured">
+    <h2>Start Here</h2>
+    <div class="cards">
+        <div class="card" onclick="doSearch('breathing exercises for anxiety')">
+            <div class="emoji">🌬️</div>
+            <h3>Breathing Exercises</h3>
+            <p>Calm your nervous system with guided breathing techniques</p>
+        </div>
+        <div class="card" onclick="doSearch('grounding techniques 5 senses')">
+            <div class="emoji">🌍</div>
+            <h3>Grounding Techniques</h3>
+            <p>5-4-3-2-1 method and other ways to anchor yourself</p>
+        </div>
+        <div class="card" onclick="doSearch('self compassion exercises')">
+            <div class="emoji">💜</div>
+            <h3>Self-Compassion</h3>
+            <p>Learn to be kind to yourself when it hurts the most</p>
+        </div>
+        <div class="card" onclick="doSearch('sleep meditation for beginners')">
+            <div class="emoji">🌙</div>
+            <h3>Sleep Meditation</h3>
+            <p>Guided meditations to help you rest when your mind won't stop</p>
+        </div>
+        <div class="card" onclick="doSearch('journaling prompts for healing')">
+            <div class="emoji">📓</div>
+            <h3>Journaling Prompts</h3>
+            <p>Writing prompts to process your emotions and find clarity</p>
+        </div>
+        <div class="card" onclick="doSearch('how to cope with loneliness')">
+            <div class="emoji">🤍</div>
+            <h3>Coping with Loneliness</h3>
+            <p>Strategies for when you feel alone in this world</p>
+        </div>
+        <div class="card" onclick="window.location.href='/soul/suicide-depression'" style="border-color:rgba(239,68,68,0.3)">
+            <div class="emoji">🆘</div>
+            <h3>Suicide & Depression</h3>
+            <p>Warning signs, how to help, treatment options, crisis hotlines</p>
+        </div>
+    </div>
+</div>
+
+<div class="results" id="results"></div>
+
+<div class="footer">
+    TROUBLED SOUL • YOU ARE NOT ALONE • YOU ARE ENOUGH
+</div>
+
+<script>
+const quotes=[
+    {text:"The wound is the place where the Light enters you.",author:"Rumi"},
+    {text:"You are not your illness. You have an individual story to tell.",author:"Julian Seifter"},
+    {text:"What lies behind us and what lies before us are tiny matters compared to what lies within us.",author:"Ralph Waldo Emerson"},
+    {text:"You don't have to control your thoughts. You just have to stop letting them control you.",author:"Dan Millman"},
+    {text:"The only way out is through.",author:"Robert Frost"},
+    {text:"Healing takes time, and asking for help is a courageous step.",author:"Mariska Hargitay"},
+    {text:"You are allowed to be both a masterpiece and a work in progress simultaneously.",author:"Sophia Bush"},
+    {text:"Be patient with yourself. Nothing in nature blooms all year.",author:"Karen Salmansohn"},
+    {text:"The most beautiful people we have known are those who have known defeat, known suffering, known struggle, known loss, and have found their way out of the depths.",author:"Elisabeth Kübler-Ross"},
+    {text:"You yourself, as much as anybody in the entire universe, deserve your love and affection.",author:"Buddha"}
+];
+
+const q=quotes[Math.floor(Math.random()*quotes.length)];
+document.getElementById('quote').innerHTML='<div class="text">"'+q.text+'"</div><div class="author">— '+q.author+'</div>';
+
+const resources=[
+    {title:"4-7-8 Breathing Technique for Anxiety",url:"https://www.healthline.com/health/4-7-8-breathing",source:"Healthline",desc:"The 4-7-8 breathing technique can help reduce anxiety. Breathe in for 4 seconds, hold for 7, exhale for 8.",cat:"anxiety",tags:["breathing","anxiety","calm"]},
+    {title:"5-4-3-2-1 Grounding Technique",url:"https://www.therapistaid.com/therapy-worksheet/grounding-techniques",source:"Therapist Aid",desc:"Use your 5 senses to ground yourself: 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste.",cat:"anxiety",tags:["grounding","anxiety","present"]},
+    {title:"Understanding Depression: Signs and Symptoms",url:"https://www.nimh.nih.gov/health/publications/depression",source:"NIMH",desc:"Depression is more than sadness. Learn about symptoms, types, and when to seek help.",cat:"depression",tags:["depression","mental health","awareness"]},
+    {title:"How to Practice Self-Compassion",url:"https://self-compassion.org/guided-self-compassion-meditations-mp3-2/",source:"Dr. Kristin Neff",desc:"Free guided meditations and exercises to develop self-compassion and kindness toward yourself.",cat:"self-worth",tags:["self-compassion","meditation","kindness"]},
+    {title:"Coping with Loneliness",url:"https://www.mind.org.uk/information-support/types-of-mental-health-problems/loneliness/",source:"Mind",desc:"Loneliness is a feeling, not a fact. Practical strategies to cope and connect.",cat:"loneliness",tags:["loneliness","connection","social"]},
+    {title:"Sleep Hygiene Tips",url:"https://www.sleepfoundation.org/sleep-hygiene",source:"Sleep Foundation",desc:"Good sleep habits can transform your rest. Tips for better sleep hygiene.",cat:"sleep",tags:["sleep","rest","insomnia"]},
+    {title:"Grief and Loss: Coping with the Death of a Loved One",url:"https://www.helpguide.org/articles/grief/coping-with-grief-and-loss.htm",source:"HelpGuide",desc:"Grief is a natural response to loss. There's no right way to grieve, but there are ways to cope.",cat:"grief",tags:["grief","loss","healing"]},
+    {title:"Stress Management: How to Reduce Stress",url:"https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/stress/art-20046037",source:"Mayo Clinic",desc:"Practical stress management techniques including exercise, relaxation, and time management.",cat:"stress",tags:["stress","management","relaxation"]},
+    {title:"Journaling for Mental Health",url:"https://www.verywellmind.com/journaling-for-mental-health-4157936",source:"Verywell Mind",desc:"Writing about your thoughts and feelings can help manage anxiety, stress, and depression.",cat:"all",tags:["journaling","writing","healing"]},
+    {title:"Progressive Muscle Relaxation Guide",url:"https://www.anxietycanada.com/articles/progressive-muscle-relaxation/",source:"Anxiety Canada",desc:"Tense and release muscle groups to reduce physical tension and anxiety.",cat:"anxiety",tags:["relaxation","anxiety","body"]},
+    {title:"Mindfulness Meditation for Beginners",url:"https://www.headspace.com/meditation",source:"Headspace",desc:"Learn to meditate with guided sessions. Start with just 3 minutes a day.",cat:"all",tags:["meditation","mindfulness","beginner"]},
+    {title:"How to Build Self-Worth",url:"https://www.psychologytoday.com/us/basics/self-esteem",source:"Psychology Today",desc:"Self-worth is not earned. It's inherent. Learn how to recognize and strengthen yours.",cat:"self-worth",tags:["self-worth","esteem","confidence"]},
+    {title:"The Science of Breathing",url:"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6137789/",source:"PubMed",desc:"Research shows controlled breathing can reduce stress, improve mood, and enhance focus.",cat:"anxiety",tags:["breathing","science","research"]},
+    {title:"Crisis Resources and Hotlines",url:"https://988lifeline.org/",source:"988 Lifeline",desc:"24/7, free and confidential support for people in distress. Call or text 988.",cat:"all",tags:["crisis","hotline","emergency"]},
+    {title:"How to Sleep When Your Mind Won't Stop",url:"https://www.sleepfoundation.org/insomnia/how-to-sleep-when-you-cant",source:"Sleep Foundation",desc:"Techniques for racing thoughts at night: cognitive shuffling, body scan, and more.",cat:"sleep",tags:["sleep","insomnia","racing thoughts"]},
+    {title:"Dealing with Grief During the Holidays",url:"https://www.apa.org/topics/grief/holidays",source:"APA",desc:"Holidays can intensify grief. Strategies for navigating difficult times.",cat:"grief",tags:["grief","holidays","coping"]},
+    {title:"Yoga for Anxiety and Stress",url:"https://www.yogajournal.com/practice/yoga-for-anxiety/",source:"Yoga Journal",desc:"Gentle yoga sequences designed to calm the nervous system and reduce anxiety.",cat:"anxiety",tags:["yoga","anxiety","movement"]},
+    {title:"Understanding Trauma and PTSD",url:"https://www.ptsd.va.gov/understand/what/ptsd_basics.asp",source:"VA.gov",desc:"What is trauma? How does it affect the brain? Understanding PTSD and recovery.",cat:"all",tags:["trauma","ptsd","recovery"]},
+    {title:"Daily Affirmations for Self-Love",url:"https://www.verywellmind.com/positive-daily-affirmations-4157892",source:"Verywell Mind",desc:"50 affirmations to remind yourself of your worth, strength, and potential.",cat:"self-worth",tags:["affirmations","self-love","positivity"]},
+    {title:"How to Ask for Help When You're Struggling",url:"https://www.betterup.com/blog/how-to-ask-for-help",source:"BetterUp",desc:"Asking for help is a sign of strength, not weakness. Here's how to do it.",cat:"all",tags:["help","support","vulnerability"]},
+];
+
+let currentCat='all';
+
+function filterCat(cat,el){
+    currentCat=cat;
+    document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+    if(el)el.classList.add('active');
+    renderResults(resources.filter(r=>cat==='all'||r.cat===cat||r.tags.includes(cat)));
+}
+
+function renderResults(items){
+    var d=document.getElementById('results');
+    if(!items.length){d.innerHTML='<p style="text-align:center;color:var(--dim);padding:40px">No results found. Try a different search.</p>';return;}
+    var html='';
+    for(var i=0;i<items.length;i++){
+        var r=items[i];
+        var tags='';
+        for(var j=0;j<r.tags.length;j++){tags+='<span class="tag">'+r.tags[j]+'</span>';}
+        html+='<div class="result"><div class="source">'+r.source+'</div><h3><a href="'+r.url+'" target="_blank">'+r.title+'</a></h3><p>'+r.desc+'</p><div class="tags">'+tags+'</div></div>';
+    }
+    d.innerHTML=html;
+}
+
+function doSearch(q){
+    if(!q)return;
+    document.getElementById('searchInput').value=q;
+    var lq=q.toLowerCase().trim();
+    var words=lq.split(' ');
+    var scored=[];
+    for(var i=0;i<resources.length;i++){
+        var r=resources[i];
+        var score=0;
+        var title=r.title.toLowerCase();
+        var desc=r.desc.toLowerCase();
+        var tags=r.tags.join(' ').toLowerCase();
+        if(title.indexOf(lq)!==-1)score+=3;
+        if(desc.indexOf(lq)!==-1)score+=2;
+        if(tags.indexOf(lq)!==-1)score+=2;
+        for(var w=0;w<words.length;w++){
+            if(words[w].length>2){
+                if(title.indexOf(words[w])!==-1)score+=1;
+                if(desc.indexOf(words[w])!==-1)score+=1;
+                if(tags.indexOf(words[w])!==-1)score+=1;
+            }
+        }
+        if(r.cat===currentCat||currentCat==='all')score+=0.5;
+        if(score>0)scored.push({r:r,score:score});
+    }
+    scored.sort(function(a,b){return b.score-a.score;});
+    var results=[];
+    for(var i=0;i<scored.length;i++)results.push(scored[i].r);
+    renderResults(results);
+    document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+// Event listeners
+var searchInput=document.getElementById('searchInput');
+var searchBtn=document.getElementById('searchBtn');
+var acEl=document.getElementById('ac');
+var acTimer;
+
+searchBtn.addEventListener('click',function(){
+    doSearch(searchInput.value.trim());
+});
+
+searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+        e.preventDefault();
+        acEl.classList.remove('show');
+        doSearch(searchInput.value.trim());
+    }
+});
+
+searchInput.addEventListener('input',function(){
+    clearTimeout(acTimer);
+    var q=searchInput.value.trim();
+    if(q.length<2){acEl.classList.remove('show');return;}
+    acTimer=setTimeout(function(){
+        var lq=q.toLowerCase();
+        var matches=[];
+        for(var i=0;i<resources.length;i++){
+            var r=resources[i];
+            if(r.title.toLowerCase().indexOf(lq)!==-1||r.tags.some(function(t){return t.indexOf(lq)!==-1;})){
+                matches.push(r);
+                if(matches.length>=5)break;
+            }
+        }
+        if(matches.length){
+            var html='';
+            for(var i=0;i<matches.length;i++){
+                html+='<div class="ac-item" onclick="doSearch(this.textContent)">'+matches[i].title+'</div>';
+            }
+            acEl.innerHTML=html;
+            acEl.classList.add('show');
+        }else{acEl.classList.remove('show');}
+    },200);
+});
+
+document.addEventListener('click',function(e){
+    if(!e.target.closest('.search-wrap'))acEl.classList.remove('show');
+});
+
+// Initial render
+renderResults(resources);
+</script>
+</body>
+</html>
