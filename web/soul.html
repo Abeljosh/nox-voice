@@ -7,10 +7,10 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--purple:#8b5cf6;--blue:#3b82f6;--green:#10b981;--pink:#ec4899;--warm:#f59e0b}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--purple:#8b5cf6;--blue:#3b82f6;--green:#10b981;--pink:#ec4899;--warm:#f59e0b;--red:#ef4444}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh}
 
-.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px 40px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,0.08) 0%,transparent 60%)}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px 30px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,0.08) 0%,transparent 60%)}
 .hero .icon{font-size:48px;margin-bottom:16px;opacity:0.8}
 .hero h1{font-size:36px;font-weight:300;letter-spacing:-1px;margin-bottom:8px;background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:var(--dim);font-size:14px;max-width:400px;line-height:1.6}
@@ -24,14 +24,19 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 .search-wrap .ac-item{padding:10px 20px;font-size:12px;cursor:pointer;transition:background .15s}
 .search-wrap .ac-item:hover{background:#0d0d0d;color:var(--purple)}
 
-.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px auto;max-width:560px}
-.cat{background:#111;border:1px solid var(--border);border-radius:20px;padding:8px 16px;font-size:12px;color:var(--dim);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto;max-width:600px}
+.cat{background:#111;border:1px solid var(--border);border-radius:20px;padding:8px 14px;font-size:11px;color:var(--dim);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px}
 .cat:hover{border-color:var(--purple);color:var(--text)}
 .cat.active{border-color:var(--purple);color:var(--purple);background:rgba(139,92,246,0.05)}
-.cat .emoji{font-size:14px}
+
+.location-bar{max-width:700px;margin:0 auto 16px;padding:10px 16px;background:#0d0d0d;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;gap:10px;font-size:12px}
+.location-bar .icon{font-size:16px}
+.location-bar .loc{color:var(--purple);font-weight:600}
+.location-bar .change{color:var(--dim);cursor:pointer;margin-left:auto;font-size:10px}
+.location-bar .change:hover{color:var(--text)}
 
 .results{max-width:700px;margin:0 auto;padding:20px}
-.result{background:#0d0d0d;border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px;transition:all .2s;animation:fadeIn .3s ease}
+.result{background:#0d0d0d;border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px;animation:fadeIn .3s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .result:hover{border-color:#222}
 .result .source{font-size:10px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
@@ -41,6 +46,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 .result p{font-size:12px;color:var(--dim);line-height:1.6}
 .result .tags{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
 .result .tag{font-size:9px;padding:2px 8px;border:1px solid var(--border);border-radius:10px;color:var(--dim)}
+.result .local{border-color:var(--green);color:var(--green)}
 
 .section{max-width:700px;margin:0 auto 24px}
 .section h2{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-left:4px}
@@ -54,8 +60,8 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 .crisis{max-width:700px;margin:0 auto 20px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .crisis .icon{font-size:20px;flex-shrink:0}
 .crisis .text{font-size:12px;color:var(--dim);line-height:1.5}
-.crisis .text strong{color:#ef4444}
-.crisis .text a{color:var(--purple);text-decoration:none}
+.crisis .text strong{color:var(--red)}
+.crisis .text a{color:var(--purple);text-decoration:none;font-weight:600}
 
 .quote{max-width:700px;margin:0 auto 24px;background:rgba(139,92,246,0.03);border:1px solid rgba(139,92,246,0.1);border-radius:8px;padding:20px;text-align:center}
 .quote .text{font-size:14px;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:8px}
@@ -66,15 +72,67 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 .btn{background:var(--purple);border:none;border-radius:20px;padding:10px 24px;color:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:0.5px}
 .btn:hover{opacity:0.8;transform:translateY(-1px)}
 
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:#111;border:1px solid var(--border);border-radius:12px;padding:24px;max-width:400px;width:90%;text-align:center}
+.modal h3{font-size:16px;margin-bottom:12px}
+.modal p{font-size:12px;color:var(--dim);margin-bottom:16px}
+.modal select{background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:10px;color:var(--text);font-family:inherit;font-size:13px;width:100%;margin-bottom:12px;outline:none}
+.modal .btn-row{display:flex;gap:8px;justify-content:center}
+
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
 </style>
 </head>
 <body>
 
+<div class="modal-overlay" id="locationModal">
+    <div class="modal">
+        <h3>📍 Where are you?</h3>
+        <p>We'll show you local crisis hotlines, therapists, and resources near you.</p>
+        <select id="countrySelect">
+            <option value="">Select your country...</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+            <option value="CA">🇨🇦 Canada</option>
+            <option value="AU">🇦🇺 Australia</option>
+            <option value="PH">🇵🇭 Philippines</option>
+            <option value="IN">🇮🇳 India</option>
+            <option value="DE">🇩🇪 Germany</option>
+            <option value="FR">🇫🇷 France</option>
+            <option value="JP">🇯🇵 Japan</option>
+            <option value="KR">🇰🇷 South Korea</option>
+            <option value="BR">🇧🇷 Brazil</option>
+            <option value="MX">🇲🇽 Mexico</option>
+            <option value="NG">🇳🇬 Nigeria</option>
+            <option value="ZA">🇿🇦 South Africa</option>
+            <option value="KE">🇰🇪 Kenya</option>
+            <option value="AE">🇦🇪 UAE</option>
+            <option value="SA">🇸🇦 Saudi Arabia</option>
+            <option value="SG">🇸🇬 Singapore</option>
+            <option value="NZ">🇳🇿 New Zealand</option>
+            <option value="IE">🇮🇪 Ireland</option>
+            <option value="SE">🇸🇪 Sweden</option>
+            <option value="NL">🇳🇱 Netherlands</option>
+            <option value="IT">🇮🇹 Italy</option>
+            <option value="ES">🇪🇸 Spain</option>
+            <option value="PK">🇵🇰 Pakistan</option>
+            <option value="BD">🇧🇩 Bangladesh</option>
+            <option value="ID">🇮🇩 Indonesia</option>
+            <option value="TH">🇹🇭 Thailand</option>
+            <option value="VN">🇻🇳 Vietnam</option>
+            <option value="OTHER">🌍 Other</option>
+        </select>
+        <div class="btn-row">
+            <button class="btn" onclick="setLocation()">Find Help Near Me</button>
+        </div>
+    </div>
+</div>
+
 <div class="hero">
     <div class="icon">🌿</div>
     <h1>Troubled Soul</h1>
-    <p>A safe space to find peace, understanding, and answers. You are not alone.</p>
+    <p>Find help wherever you are. You are not alone.</p>
     <div class="search-wrap">
         <input type="text" id="searchInput" placeholder="What's on your mind?" autocomplete="off">
         <div class="ac" id="ac"></div>
@@ -91,59 +149,36 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
         <div class="cat" data-cat="grief" onclick="filterCat('grief',this)">🕊️ Grief</div>
         <div class="cat" data-cat="self-worth" onclick="filterCat('self-worth',this)">✨ Self-Worth</div>
         <div class="cat" data-cat="sleep" onclick="filterCat('sleep',this)">🌙 Sleep</div>
+        <div class="cat" data-cat="local" onclick="filterCat('local',this)">📍 Local Help</div>
     </div>
 </div>
 
-<div class="crisis">
+<div class="location-bar" id="locationBar" style="display:none">
+    <div class="icon">📍</div>
+    <div>Showing results for: <span class="loc" id="locationName">--</span></div>
+    <div class="change" onclick="showLocationModal()">Change</div>
+</div>
+
+<div class="crisis" id="crisisBanner">
     <div class="icon">🆘</div>
-    <div class="text">
+    <div class="text" id="crisisText">
         <strong>If you're in crisis:</strong> Call/text <a href="tel:988">988</a> (Suicide & Crisis Lifeline) or text <strong>HOME</strong> to <a href="sms:741741">741741</a> (Crisis Text Line). You matter.
     </div>
 </div>
 
-<div class="quote" id="quote">
-    <div class="text">"The wound is the place where the Light enters you."</div>
-    <div class="author">— Rumi</div>
-</div>
+<div class="quote" id="quote"></div>
 
 <div class="section" id="featured">
     <h2>Start Here</h2>
     <div class="cards">
-        <div class="card" onclick="doSearch('breathing exercises for anxiety')">
-            <div class="emoji">🌬️</div>
-            <h3>Breathing Exercises</h3>
-            <p>Calm your nervous system with guided breathing techniques</p>
-        </div>
-        <div class="card" onclick="doSearch('grounding techniques 5 senses')">
-            <div class="emoji">🌍</div>
-            <h3>Grounding Techniques</h3>
-            <p>5-4-3-2-1 method and other ways to anchor yourself</p>
-        </div>
-        <div class="card" onclick="doSearch('self compassion exercises')">
-            <div class="emoji">💜</div>
-            <h3>Self-Compassion</h3>
-            <p>Learn to be kind to yourself when it hurts the most</p>
-        </div>
-        <div class="card" onclick="doSearch('sleep meditation for beginners')">
-            <div class="emoji">🌙</div>
-            <h3>Sleep Meditation</h3>
-            <p>Guided meditations to help you rest when your mind won't stop</p>
-        </div>
-        <div class="card" onclick="doSearch('journaling prompts for healing')">
-            <div class="emoji">📓</div>
-            <h3>Journaling Prompts</h3>
-            <p>Writing prompts to process your emotions and find clarity</p>
-        </div>
-        <div class="card" onclick="doSearch('how to cope with loneliness')">
-            <div class="emoji">🤍</div>
-            <h3>Coping with Loneliness</h3>
-            <p>Strategies for when you feel alone in this world</p>
-        </div>
-        <div class="card" onclick="window.location.href='/soul/suicide-depression'" style="border-color:rgba(239,68,68,0.3)">
-            <div class="emoji">🆘</div>
-            <h3>Suicide & Depression</h3>
-            <p>Warning signs, how to help, treatment options, crisis hotlines</p>
-        </div>
+        <div class="card" onclick="doSearch('breathing exercises for anxiety')"><div class="emoji">🌬️</div><h3>Breathing Exercises</h3><p>Calm your nervous system</p></div>
+        <div class="card" onclick="doSearch('grounding techniques 5 senses')"><div class="emoji">🌍</div><h3>Grounding Techniques</h3><p>5-4-3-2-1 method</p></div>
+        <div class="card" onclick="doSearch('self compassion exercises')"><div class="emoji">💜</div><h3>Self-Compassion</h3><p>Be kind to yourself</p></div>
+        <div class="card" onclick="doSearch('sleep meditation for beginners')"><div class="emoji">🌙</div><h3>Sleep Meditation</h3><p>Rest when your mind won't stop</p></div>
+        <div class="card" onclick="doSearch('journaling prompts for healing')"><div class="emoji">📓</div><h3>Journaling Prompts</h3><p>Process your emotions</p></div>
+        <div class="card" onclick="doSearch('how to cope with loneliness')"><div class="emoji">🤍</div><h3>Coping with Loneliness</h3><p>You're not alone</p></div>
+        <div class="card" onclick="window.location.href='/soul/suicide-depression'" style="border-color:rgba(239,68,68,0.3)"><div class="emoji">🆘</div><h3>Suicide & Depression</h3><p>Warning signs, help, hotlines</p></div>
+        <div class="card" onclick="doSearch('local therapist near me')"><div class="emoji">🏥</div><h3>Find a Therapist</h3><p>Local mental health professionals</p></div>
     </div>
 </div>
 
@@ -154,52 +189,201 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-h
 </div>
 
 <script>
-const quotes=[
-    {text:"The wound is the place where the Light enters you.",author:"Rumi"},
-    {text:"You are not your illness. You have an individual story to tell.",author:"Julian Seifter"},
-    {text:"What lies behind us and what lies before us are tiny matters compared to what lies within us.",author:"Ralph Waldo Emerson"},
-    {text:"You don't have to control your thoughts. You just have to stop letting them control you.",author:"Dan Millman"},
-    {text:"The only way out is through.",author:"Robert Frost"},
-    {text:"Healing takes time, and asking for help is a courageous step.",author:"Mariska Hargitay"},
-    {text:"You are allowed to be both a masterpiece and a work in progress simultaneously.",author:"Sophia Bush"},
-    {text:"Be patient with yourself. Nothing in nature blooms all year.",author:"Karen Salmansohn"},
-    {text:"The most beautiful people we have known are those who have known defeat, known suffering, known struggle, known loss, and have found their way out of the depths.",author:"Elisabeth Kübler-Ross"},
-    {text:"You yourself, as much as anybody in the entire universe, deserve your love and affection.",author:"Buddha"}
-];
+// ── Location-based crisis resources ──
+var crisisData={
+    US:{name:"United States",flag:"🇺🇸",hotlines:[
+        {name:"988 Suicide & Crisis Lifeline",phone:"988",desc:"Call or text, 24/7"},
+        {name:"Crisis Text Line",phone:"741741",prefix:"Text HOME to",desc:"24/7 text support"},
+        {name:"NAMI Helpline",phone:"1-800-950-6264",desc:"Mental health info & referrals"},
+        {name:"SAMHSA",phone:"1-800-662-4357",desc:"Substance abuse & mental health"},
+        {name:"Trevor Project (LGBTQ+)",phone:"1-866-488-7386",desc:"LGBTQ+ youth crisis support"},
+        {name:"Veterans Crisis Line",phone:"988 then press 1",desc:"For veterans & families"},
+        {name:"Trans Lifeline",phone:"1-877-565-8860",desc:"By & for transgender people"},
+        {name:"Domestic Violence",phone:"1-800-799-7233",desc:"24/7 domestic violence support"}
+    ]},
+    GB:{name:"United Kingdom",flag:"🇬🇧",hotlines:[
+        {name:"Samaritans",phone:"116 123",desc:"24/7 emotional support, free"},
+        {name:"NHS Mental Health",phone:"111",desc:"Press 2 for mental health"},
+        {name:"Shout",phone:"85258",prefix:"Text SHOUT to",desc:"24/7 text support"},
+        {name:"Mind",phone:"0300 123 3393",desc:"Mental health info & support"},
+        {name:"CALM",phone:"0800 58 58 58",desc:"5pm-midnight, for men"},
+        {name:"Papyrus (under 35)",phone:"0800 068 4141",desc:"Prevention of young suicide"},
+        {name:"Refuge",phone:"0808 2000 247",desc:"Domestic violence support"}
+    ]},
+    CA:{name:"Canada",flag:"🇨🇦",hotlines:[
+        {name:"Crisis Services Canada",phone:"1-833-456-4566",desc:"24/7 suicide crisis support"},
+        {name:"Talk Suicide Canada",phone:"1-833-456-4566",desc:"Call or text"},
+        {name:"Kids Help Phone",phone:"1-800-668-6868",desc:"For young people"},
+        {name:"Trans Lifeline",phone:"1-877-330-6366",desc:"By & for transgender people"},
+        {name:"ConnexOntario",phone:"1-866-531-2600",desc:"Mental health & addiction"}
+    ]},
+    AU:{name:"Australia",flag:"🇦🇺",hotlines:[
+        {name:"Lifeline",phone:"13 11 14",desc:"24/7 crisis support"},
+        {name:"Beyond Blue",phone:"1300 22 4636",desc:"Depression & anxiety"},
+        {name:"Suicide Call Back Service",phone:"1300 659 467",desc:"24/7 callback counseling"},
+        {name:"Kids Helpline",phone:"1800 55 1800",desc:"For young people 5-25"},
+        {name:"1800RESPECT",phone:"1800 737 732",desc:"Domestic & sexual violence"},
+        {name:"MensLine",phone:"1300 78 99 78",desc:"Support for men"}
+    ]},
+    PH:{name:"Philippines",flag:"🇵🇭",hotlines:[
+        {name:"NCMH Crisis Hotline",phone:"0917-899-8727",desc:"24/7 mental health crisis"},
+        {name:"Hopeline",phone:"0917-558-4673",desc:"24/7 crisis support"},
+        {name:"In Touch",phone:"0917-800-1123",desc:"Crisis intervention"},
+        {name:"Manila Lifeline",phone:"0917-852-9191",desc:"Suicide prevention"},
+        {name:"Tawag Paglaum",phone:"0917-709-6961",desc:"Cebu-based crisis line"},
+        {name:"Bantay Bata",phone:"163",desc:"Child protection hotline"}
+    ]},
+    IN:{name:"India",flag:"🇮🇳",hotlines:[
+        {name:"Vandrevala Foundation",phone:"1860-2662-345",desc:"24/7 mental health support"},
+        {name:"iCall",phone:"9152987821",desc:"Psychosocial support"},
+        {name:"AASRA",phone:"9820466726",desc:"24/7 suicide prevention"},
+        {name:"SNEHA",phone:"044-24640050",desc:"Suicide prevention, Chennai"},
+        {name:"Connecting Trust",phone:"022-25521111",desc:"Mental health support, Pune"},
+        {name:"NIMHANS",phone:"080-46110007",desc:"National mental health institute"}
+    ]},
+    DE:{name:"Germany",flag:"🇩🇪",hotlines:[
+        {name:"Telefonseelsorge",phone:"0800 111 0 111",desc:"24/7 crisis support, free"},
+        {name:"Nummer gegen Kummer",phone:"116 111",desc:"For children & young people"},
+        {name:"Deutsche Depressionshilfe",phone:"0800 3344533",desc:"Depression helpline"}
+    ]},
+    JP:{name:"Japan",flag:"🇯🇵",hotlines:[
+        {name:"TELL Lifeline",phone:"03-5774-0992",desc:"English & Japanese, 9am-11pm"},
+        {name:"Yorisoi Hotline",phone:"0120-279-338",desc:"24/7, multiple languages"},
+        {name:"Inochi no Denwa",phone:"0570-783-556",desc:"Suicide prevention"}
+    ]},
+    BR:{name:"Brazil",flag:"🇧🇷",hotlines:[
+        {name:"CVV (Centro de Valorização da Vida)",phone:"188",desc:"24/7 crisis support, free"},
+        {name:"SAMU",phone:"192",desc:"Emergency medical services"}
+    ]},
+    NG:{name:"Nigeria",flag:"🇳🇬",hotlines:[
+        {name:"SURPIN",phone:"09080071520",desc:"Suicide research & prevention"},
+        {name:"Mental Health Foundation",phone:"0800-123-4567",desc:"Mental health support"},
+        {name:"NEEM Foundation",phone:"0800-633-6246",desc:"Crisis intervention"}
+    ]},
+    ZA:{name:"South Africa",flag:"🇿🇦",hotlines:[
+        {name:"SADAG",phone:"0800 567 567",desc:"Suicide crisis line"},
+        {name:"Lifeline",phone:"0861 322 322",desc:"24/7 crisis support"},
+        {name:"Childline",phone:"0800 055 555",desc:"For children"}
+    ]},
+    KE:{name:"Kenya",flag:"🇰🇪",hotlines:[
+        {name:"Befrienders Kenya",phone:"+254 722 178 177",desc:"Emotional support"},
+        {name:"Chiromo Hospital",phone:"+254 733 333 000",desc:"Mental health crisis"}
+    ]},
+    SG:{name:"Singapore",flag:"🇸🇬",hotlines:[
+        {name:"SOS (Samaritans)",phone:"1767",desc:"24/7 suicide prevention"},
+        {name:"IMH Crisis Line",phone:"6389-2222",desc:"Institute of Mental Health"},
+        {name:"Tinkle Friend",phone:"1800-202-6868",desc:"For children"}
+    ]},
+    NZ:{name:"New Zealand",flag:"🇳🇿",hotlines:[
+        {name:"Lifeline",phone:"0800 543 354",desc:"24/7 crisis support"},
+        {name:"Youthline",phone:"0800 376 633",desc:"For young people"},
+        {name:"Depression Helpline",phone:"0800 111 757",desc:"Depression & anxiety"},
+        {name:"Need to Talk?",phone:"1737",desc:"Free call or text"}
+    ]},
+    OTHER:{name:"Your Area",flag:"🌍",hotlines:[
+        {name:"Befrienders Worldwide",phone:"befrienders.org",desc:"International emotional support centers"},
+        {name:"IASP",phone:"iasp.info",desc:"International Association for Suicide Prevention"},
+        {name:"Crisis Text Line",phone:"Text HOME to 741741",desc:"Available in US, UK, CA"},
+        {name:"WHO Mental Health",phone:"who.int/mental_health",desc:"Global mental health resources"}
+    ]}
+};
 
-const q=quotes[Math.floor(Math.random()*quotes.length)];
-document.getElementById('quote').innerHTML='<div class="text">"'+q.text+'"</div><div class="author">— '+q.author+'</div>';
+var currentLocation=null;
+var currentCat='all';
 
-const resources=[
-    {title:"4-7-8 Breathing Technique for Anxiety",url:"https://www.healthline.com/health/4-7-8-breathing",source:"Healthline",desc:"The 4-7-8 breathing technique can help reduce anxiety. Breathe in for 4 seconds, hold for 7, exhale for 8.",cat:"anxiety",tags:["breathing","anxiety","calm"]},
-    {title:"5-4-3-2-1 Grounding Technique",url:"https://www.therapistaid.com/therapy-worksheet/grounding-techniques",source:"Therapist Aid",desc:"Use your 5 senses to ground yourself: 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste.",cat:"anxiety",tags:["grounding","anxiety","present"]},
-    {title:"Understanding Depression: Signs and Symptoms",url:"https://www.nimh.nih.gov/health/publications/depression",source:"NIMH",desc:"Depression is more than sadness. Learn about symptoms, types, and when to seek help.",cat:"depression",tags:["depression","mental health","awareness"]},
-    {title:"How to Practice Self-Compassion",url:"https://self-compassion.org/guided-self-compassion-meditations-mp3-2/",source:"Dr. Kristin Neff",desc:"Free guided meditations and exercises to develop self-compassion and kindness toward yourself.",cat:"self-worth",tags:["self-compassion","meditation","kindness"]},
+// ── Location ──
+function detectLocation(){
+    var saved=localStorage.getItem('ts_location');
+    if(saved){applyLocation(saved);return;}
+    // Try IP geolocation (free)
+    fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
+        if(d&&d.country_code){applyLocation(d.country_code);}
+        else{showLocationModal();}
+    }).catch(function(){showLocationModal();});
+}
+
+function showLocationModal(){document.getElementById('locationModal').classList.add('show');}
+
+function setLocation(){
+    var c=document.getElementById('countrySelect').value;
+    if(!c)return;
+    localStorage.setItem('ts_location',c);
+    applyLocation(c);
+    document.getElementById('locationModal').classList.remove('show');
+}
+
+function applyLocation(code){
+    currentLocation=code;
+    var data=crisisData[code]||crisisData['OTHER'];
+    document.getElementById('locationName').textContent=data.flag+' '+data.name;
+    document.getElementById('locationBar').style.display='flex';
+    // Update crisis banner
+    var hotlines=data.hotlines;
+    var html='<strong>If you\'re in crisis in '+data.name+':</strong><br>';
+    for(var i=0;i<Math.min(hotlines.length,3);i++){
+        var h=hotlines[i];
+        html+='<strong>'+h.name+'</strong>: ';
+        if(h.prefix){html+=h.prefix+' ';}
+        html+='<a href="tel:'+h.phone.replace(/[^0-9+]/g,'')+'">'+h.phone+'</a>';
+        if(h.desc)html+=' — '+h.desc;
+        html+='<br>';
+    }
+    html+='<a href="#" onclick="showAllHotlines()" style="font-size:10px">See all hotlines →</a>';
+    document.getElementById('crisisText').innerHTML=html;
+}
+
+function showAllHotlines(){
+    var data=crisisData[currentLocation]||crisisData['OTHER'];
+    var html='<div style="text-align:left;max-height:300px;overflow-y:auto">';
+    for(var i=0;i<data.hotlines.length;i++){
+        var h=data.hotlines[i];
+        html+='<div style="padding:6px 0;border-bottom:1px solid #1a1a1a">';
+        html+='<strong>'+h.name+'</strong>: ';
+        if(h.prefix)html+=h.prefix+' ';
+        html+='<a href="tel:'+h.phone.replace(/[^0-9+]/g,'')+'" style="color:var(--purple)">'+h.phone+'</a>';
+        if(h.desc)html+='<br><span style="font-size:10px;color:var(--dim)">'+h.desc+'</span>';
+        html+='</div>';
+    }
+    html+='</div>';
+    document.getElementById('crisisText').innerHTML=html;
+}
+
+// ── Resources ──
+var resources=[
+    {title:"4-7-8 Breathing Technique for Anxiety",url:"https://www.healthline.com/health/4-7-8-breathing",source:"Healthline",desc:"Breathe in for 4 seconds, hold for 7, exhale for 8. Repeat 4 times.",cat:"anxiety",tags:["breathing","anxiety","calm"]},
+    {title:"5-4-3-2-1 Grounding Technique",url:"https://www.therapistaid.com/therapy-worksheet/grounding-techniques",source:"Therapist Aid",desc:"5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste.",cat:"anxiety",tags:["grounding","anxiety","present"]},
+    {title:"Understanding Depression",url:"https://www.nimh.nih.gov/health/publications/depression",source:"NIMH",desc:"Depression is more than sadness. Learn about symptoms, types, and when to seek help.",cat:"depression",tags:["depression","mental health","awareness"]},
+    {title:"How to Practice Self-Compassion",url:"https://self-compassion.org/guided-self-compassion-meditations-mp3-2/",source:"Dr. Kristin Neff",desc:"Free guided meditations and exercises to develop self-compassion.",cat:"self-worth",tags:["self-compassion","meditation","kindness"]},
     {title:"Coping with Loneliness",url:"https://www.mind.org.uk/information-support/types-of-mental-health-problems/loneliness/",source:"Mind",desc:"Loneliness is a feeling, not a fact. Practical strategies to cope and connect.",cat:"loneliness",tags:["loneliness","connection","social"]},
-    {title:"Sleep Hygiene Tips",url:"https://www.sleepfoundation.org/sleep-hygiene",source:"Sleep Foundation",desc:"Good sleep habits can transform your rest. Tips for better sleep hygiene.",cat:"sleep",tags:["sleep","rest","insomnia"]},
-    {title:"Grief and Loss: Coping with the Death of a Loved One",url:"https://www.helpguide.org/articles/grief/coping-with-grief-and-loss.htm",source:"HelpGuide",desc:"Grief is a natural response to loss. There's no right way to grieve, but there are ways to cope.",cat:"grief",tags:["grief","loss","healing"]},
-    {title:"Stress Management: How to Reduce Stress",url:"https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/stress/art-20046037",source:"Mayo Clinic",desc:"Practical stress management techniques including exercise, relaxation, and time management.",cat:"stress",tags:["stress","management","relaxation"]},
-    {title:"Journaling for Mental Health",url:"https://www.verywellmind.com/journaling-for-mental-health-4157936",source:"Verywell Mind",desc:"Writing about your thoughts and feelings can help manage anxiety, stress, and depression.",cat:"all",tags:["journaling","writing","healing"]},
-    {title:"Progressive Muscle Relaxation Guide",url:"https://www.anxietycanada.com/articles/progressive-muscle-relaxation/",source:"Anxiety Canada",desc:"Tense and release muscle groups to reduce physical tension and anxiety.",cat:"anxiety",tags:["relaxation","anxiety","body"]},
-    {title:"Mindfulness Meditation for Beginners",url:"https://www.headspace.com/meditation",source:"Headspace",desc:"Learn to meditate with guided sessions. Start with just 3 minutes a day.",cat:"all",tags:["meditation","mindfulness","beginner"]},
-    {title:"How to Build Self-Worth",url:"https://www.psychologytoday.com/us/basics/self-esteem",source:"Psychology Today",desc:"Self-worth is not earned. It's inherent. Learn how to recognize and strengthen yours.",cat:"self-worth",tags:["self-worth","esteem","confidence"]},
-    {title:"The Science of Breathing",url:"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6137789/",source:"PubMed",desc:"Research shows controlled breathing can reduce stress, improve mood, and enhance focus.",cat:"anxiety",tags:["breathing","science","research"]},
-    {title:"Crisis Resources and Hotlines",url:"https://988lifeline.org/",source:"988 Lifeline",desc:"24/7, free and confidential support for people in distress. Call or text 988.",cat:"all",tags:["crisis","hotline","emergency"]},
-    {title:"How to Sleep When Your Mind Won't Stop",url:"https://www.sleepfoundation.org/insomnia/how-to-sleep-when-you-cant",source:"Sleep Foundation",desc:"Techniques for racing thoughts at night: cognitive shuffling, body scan, and more.",cat:"sleep",tags:["sleep","insomnia","racing thoughts"]},
-    {title:"Dealing with Grief During the Holidays",url:"https://www.apa.org/topics/grief/holidays",source:"APA",desc:"Holidays can intensify grief. Strategies for navigating difficult times.",cat:"grief",tags:["grief","holidays","coping"]},
-    {title:"Yoga for Anxiety and Stress",url:"https://www.yogajournal.com/practice/yoga-for-anxiety/",source:"Yoga Journal",desc:"Gentle yoga sequences designed to calm the nervous system and reduce anxiety.",cat:"anxiety",tags:["yoga","anxiety","movement"]},
-    {title:"Understanding Trauma and PTSD",url:"https://www.ptsd.va.gov/understand/what/ptsd_basics.asp",source:"VA.gov",desc:"What is trauma? How does it affect the brain? Understanding PTSD and recovery.",cat:"all",tags:["trauma","ptsd","recovery"]},
-    {title:"Daily Affirmations for Self-Love",url:"https://www.verywellmind.com/positive-daily-affirmations-4157892",source:"Verywell Mind",desc:"50 affirmations to remind yourself of your worth, strength, and potential.",cat:"self-worth",tags:["affirmations","self-love","positivity"]},
-    {title:"How to Ask for Help When You're Struggling",url:"https://www.betterup.com/blog/how-to-ask-for-help",source:"BetterUp",desc:"Asking for help is a sign of strength, not weakness. Here's how to do it.",cat:"all",tags:["help","support","vulnerability"]},
+    {title:"Sleep Hygiene Tips",url:"https://www.sleepfoundation.org/sleep-hygiene",source:"Sleep Foundation",desc:"Good sleep habits can transform your rest.",cat:"sleep",tags:["sleep","rest","insomnia"]},
+    {title:"Grief and Loss",url:"https://www.helpguide.org/articles/grief/coping-with-grief-and-loss.htm",source:"HelpGuide",desc:"Grief is a natural response to loss. There's no right way to grieve.",cat:"grief",tags:["grief","loss","healing"]},
+    {title:"Stress Management",url:"https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/stress/art-20046037",source:"Mayo Clinic",desc:"Practical stress management techniques.",cat:"stress",tags:["stress","management","relaxation"]},
+    {title:"Journaling for Mental Health",url:"https://www.verywellmind.com/journaling-for-mental-health-4157936",source:"Verywell Mind",desc:"Writing about your thoughts can help manage anxiety, stress, and depression.",cat:"all",tags:["journaling","writing","healing"]},
+    {title:"Progressive Muscle Relaxation",url:"https://www.anxietycanada.com/articles/progressive-muscle-relaxation/",source:"Anxiety Canada",desc:"Tense and release muscle groups to reduce physical tension.",cat:"anxiety",tags:["relaxation","anxiety","body"]},
+    {title:"Mindfulness Meditation",url:"https://www.headspace.com/meditation",source:"Headspace",desc:"Start with just 3 minutes a day.",cat:"all",tags:["meditation","mindfulness","beginner"]},
+    {title:"How to Build Self-Worth",url:"https://www.psychologytoday.com/us/basics/self-esteem",source:"Psychology Today",desc:"Self-worth is not earned. It's inherent.",cat:"self-worth",tags:["self-worth","esteem","confidence"]},
+    {title:"Crisis Resources and Hotlines",url:"https://988lifeline.org/",source:"988 Lifeline",desc:"24/7, free and confidential support. Call or text 988.",cat:"all",tags:["crisis","hotline","emergency"]},
+    {title:"How to Sleep When Your Mind Won't Stop",url:"https://www.sleepfoundation.org/insomnia/how-to-sleep-when-you-cant",source:"Sleep Foundation",desc:"Techniques for racing thoughts at night.",cat:"sleep",tags:["sleep","insomnia","racing thoughts"]},
+    {title:"Yoga for Anxiety and Stress",url:"https://www.yogajournal.com/practice/yoga-for-anxiety/",source:"Yoga Journal",desc:"Gentle yoga sequences to calm the nervous system.",cat:"anxiety",tags:["yoga","anxiety","movement"]},
+    {title:"Understanding Trauma and PTSD",url:"https://www.ptsd.va.gov/understand/what/ptsd_basics.asp",source:"VA.gov",desc:"What is trauma? How does it affect the brain?",cat:"all",tags:["trauma","ptsd","recovery"]},
+    {title:"Daily Affirmations for Self-Love",url:"https://www.verywellmind.com/positive-daily-affirmations-4157892",source:"Verywell Mind",desc:"50 affirmations to remind yourself of your worth.",cat:"self-worth",tags:["affirmations","self-love","positivity"]},
+    {title:"How to Ask for Help",url:"https://www.betterup.com/blog/how-to-ask-for-help",source:"BetterUp",desc:"Asking for help is a sign of strength, not weakness.",cat:"all",tags:["help","support","vulnerability"]},
+    {title:"Find a Therapist Near You",url:"https://www.psychologytoday.com/us/therapists",source:"Psychology Today",desc:"Search for licensed therapists by location, specialty, and insurance.",cat:"local",tags:["therapist","local","professional","find"]},
+    {title:"Find Local Support Groups",url:"https://www.nami.org/support-education",source:"NAMI",desc:"Free support groups for people with mental health conditions and their families.",cat:"local",tags:["support group","local","community"]},
+    {title:"Free & Low-Cost Mental Health",url:"https://www.samhsa.gov/find-help",source:"SAMHSA",desc:"Find free and low-cost mental health services near you.",cat:"local",tags:["free","affordable","local","services"]},
+    {title:"Online Therapy Options",url:"https://www.verywellmind.com/best-online-therapy-4691552",source:"Verywell Mind",desc:"Affordable online therapy platforms. Some offer free trials.",cat:"all",tags:["therapy","online","affordable"]},
 ];
-
-let currentCat='all';
 
 function filterCat(cat,el){
     currentCat=cat;
-    document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+    document.querySelectorAll('.cat').forEach(function(c){c.classList.remove('active');});
     if(el)el.classList.add('active');
-    renderResults(resources.filter(r=>cat==='all'||r.cat===cat||r.tags.includes(cat)));
+    if(cat==='local'){
+        var localRes=resources.filter(function(r){return r.cat==='local'||r.tags.indexOf('local')!==-1;});
+        renderResults(localRes);
+    }else{
+        renderResults(resources.filter(function(r){return cat==='all'||r.cat===cat||r.tags.indexOf(cat)!==-1;}));
+    }
 }
 
 function renderResults(items){
@@ -209,7 +393,10 @@ function renderResults(items){
     for(var i=0;i<items.length;i++){
         var r=items[i];
         var tags='';
-        for(var j=0;j<r.tags.length;j++){tags+='<span class="tag">'+r.tags[j]+'</span>';}
+        for(var j=0;j<r.tags.length;j++){
+            var cls=r.tags[j]==='local'?'tag local':'tag';
+            tags+='<span class="'+cls+'">'+r.tags[j]+'</span>';
+        }
         html+='<div class="result"><div class="source">'+r.source+'</div><h3><a href="'+r.url+'" target="_blank">'+r.title+'</a></h3><p>'+r.desc+'</p><div class="tags">'+tags+'</div></div>';
     }
     d.innerHTML=html;
@@ -247,24 +434,26 @@ function doSearch(q){
     document.getElementById('results').scrollIntoView({behavior:'smooth'});
 }
 
-// Event listeners
+// ── Quote ──
+var quotes=[
+    {text:"The wound is the place where the Light enters you.",author:"Rumi"},
+    {text:"You are not your illness.",author:"Julian Seifter"},
+    {text:"The only way out is through.",author:"Robert Frost"},
+    {text:"Healing takes time, and asking for help is a courageous step.",author:"Mariska Hargitay"},
+    {text:"Be patient with yourself. Nothing in nature blooms all year.",author:"Karen Salmansohn"},
+    {text:"You yourself, as much as anybody in the entire universe, deserve your love and affection.",author:"Buddha"}
+];
+var q=quotes[Math.floor(Math.random()*quotes.length)];
+document.getElementById('quote').innerHTML='<div class="text">"'+q.text+'"</div><div class="author">— '+q.author+'</div>';
+
+// ── Events ──
 var searchInput=document.getElementById('searchInput');
 var searchBtn=document.getElementById('searchBtn');
 var acEl=document.getElementById('ac');
 var acTimer;
 
-searchBtn.addEventListener('click',function(){
-    doSearch(searchInput.value.trim());
-});
-
-searchInput.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){
-        e.preventDefault();
-        acEl.classList.remove('show');
-        doSearch(searchInput.value.trim());
-    }
-});
-
+searchBtn.addEventListener('click',function(){doSearch(searchInput.value.trim());});
+searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();acEl.classList.remove('show');doSearch(searchInput.value.trim());}});
 searchInput.addEventListener('input',function(){
     clearTimeout(acTimer);
     var q=searchInput.value.trim();
@@ -281,20 +470,15 @@ searchInput.addEventListener('input',function(){
         }
         if(matches.length){
             var html='';
-            for(var i=0;i<matches.length;i++){
-                html+='<div class="ac-item" onclick="doSearch(this.textContent)">'+matches[i].title+'</div>';
-            }
-            acEl.innerHTML=html;
-            acEl.classList.add('show');
+            for(var i=0;i<matches.length;i++){html+='<div class="ac-item" onclick="doSearch(this.textContent)">'+matches[i].title+'</div>';}
+            acEl.innerHTML=html;acEl.classList.add('show');
         }else{acEl.classList.remove('show');}
     },200);
 });
+document.addEventListener('click',function(e){if(!e.target.closest('.search-wrap'))acEl.classList.remove('show');});
 
-document.addEventListener('click',function(e){
-    if(!e.target.closest('.search-wrap'))acEl.classList.remove('show');
-});
-
-// Initial render
+// ── Init ──
+detectLocation();
 renderResults(resources);
 </script>
 </body>
