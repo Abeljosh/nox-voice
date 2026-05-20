@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI Tools Checklist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--purple:#8b5cf6;--green:#10b981;--red:#ef4444;--warm:#f59e0b;--blue:#3b82f6;--pink:#ec4899}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding:40px 20px}
+
+.container{max-width:700px;margin:0 auto}
+.header{text-align:center;margin-bottom:40px}
+.header h1{font-size:28px;font-weight:300;margin-bottom:8px;background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header p{color:var(--dim);font-size:13px}
+
+.progress{background:#111;border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.progress .bar{flex:1;height:6px;background:#1a1a1a;border-radius:3px;overflow:hidden}
+.progress .bar-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:3px;transition:width .5s}
+.progress .pct{font-size:18px;font-weight:700;color:var(--green);min-width:50px;text-align:right}
+.progress .count{font-size:11px;color:var(--dim)}
+
+.section{margin-bottom:32px}
+.section h2{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section h2 .emoji{font-size:16px}
+
+.item{background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:all .2s}
+.item:hover{border-color:#222}
+.item.done{border-color:rgba(16,185,129,0.3)}
+.item.done .text{color:var(--dim);text-decoration:line-through}
+.item .check{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;margin-top:1px}
+.item.done .check{border-color:var(--green);background:rgba(16,185,129,0.1)}
+.item.done .check::after{content:'✓';color:var(--green);font-size:11px;font-weight:700}
+.item .text{font-size:12px;line-height:1.5;flex:1}
+.item .text strong{color:var(--text)}
+.item .text .desc{color:var(--dim);font-size:11px;margin-top:2px}
+.item .text code{background:#1a1a1a;padding:1px 5px;border-radius:3px;font-size:10px;color:var(--purple)}
+.item .text a{color:var(--blue);text-decoration:none}
+.item .tag{font-size:9px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;color:var(--dim);flex-shrink:0}
+.item .tag.done-tag{border-color:var(--green);color:var(--green)}
+
+.status{font-size:10px;padding:2px 6px;border-radius:3px;margin-left:auto;flex-shrink:0}
+.status.done{background:rgba(16,185,129,0.1);color:var(--green)}
+.status.setup{background:rgba(245,158,11,0.1);color:var(--warm)}
+.status.todo{background:rgba(239,68,68,0.1);color:var(--red)}
+
+.reset{text-align:center;margin-top:24px}
+.reset button{background:transparent;border:1px solid var(--border);border-radius:6px;padding:8px 16px;color:var(--dim);font-family:inherit;font-size:11px;cursor:pointer;transition:all .2s}
+.reset button:hover{border-color:var(--red);color:var(--red)}
+.back{display:inline-block;color:var(--dim);text-decoration:none;font-size:11px;margin-bottom:20px}
+.back:hover{color:var(--text)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="container">
+    <a href="/" class="back">← Back to Nox</a>
+    <div class="header">
+        <h1>Every Paid AI — Now FREE</h1>
+        <p>Free & unlimited alternatives to paid AI tools (100% legal)</p>
+    </div>
+    <div class="progress">
+        <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+        <div class="pct" id="pct">0%</div>
+        <div class="count" id="count">0/0</div>
+    </div>
+
+    <!-- ChatGPT / Claude Alternatives -->
+    <div class="section">
+        <h2><span class="emoji">💬</span> ChatGPT / Claude Alternatives (Free)</h2>
+        <div class="item" data-id="c1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Ollama + Qwen2.5</strong> — Local AI, runs on your Mac, no API key needed<div class="desc"><code>ollama run qwen2.5:3b</code> — Already installed in Nox</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="c2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Llama 3.2</strong> — Meta's open-source model, runs locally<div class="desc"><code>ollama pull llama3.2</code></div></div><div class="status setup">SETUP</div></div>
+        <div class="item" data-id="c3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>DeepSeek R1</strong> — Best reasoning model, free & open-source<div class="desc"><code>ollama pull deepseek-r1:14b</code></div></div><div class="status setup">SETUP</div></div>
+        <div class="item" data-id="c4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Mistral</strong> — Fast, efficient, great for coding<div class="desc"><code>ollama pull mistral</code></div></div><div class="status setup">SETUP</div></div>
+        <div class="item" data-id="c5" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Gemma 2</strong> — Google's open model, runs locally<div class="desc"><code>ollama pull gemma2:9b</code></div></div><div class="status setup">SETUP</div></div>
+    </div>
+
+    <!-- Image Generation -->
+    <div class="section">
+        <h2><span class="emoji">🎨</span> Image Generation (Free)</h2>
+        <div class="item" data-id="i1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Stable Diffusion</strong> — Generate any image locally, no limits<div class="desc">Use ComfyUI or Automatic1111. Runs on Apple Silicon via MLX.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="i2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Flux</strong> — New open-source image gen, high quality<div class="desc">Available via ComfyUI. Best open-source model right now.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="i3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>DALL-E Free via Bing</strong> — Microsoft Designer / Bing Image Creator<div class="desc">Free DALL-E 3 access through Bing. No limits.</div></div><div class="tag">WEB</div></div>
+        <div class="item" data-id="i4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Ideogram</strong> — Free tier for text-in-image generation<div class="desc">Best for logos, text overlays. Free tier available.</div></div><div class="tag">WEB</div></div>
+    </div>
+
+    <!-- Voice / TTS -->
+    <div class="section">
+        <h2><span class="emoji">🎙️</span> Voice & Text-to-Speech (Free)</h2>
+        <div class="item" data-id="v1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>pyttsx3</strong> — Local TTS, no internet needed<div class="desc">Already in Nox voice assistant. Uses system voices.</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="v2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Coqui TTS</strong> — AI voice cloning, sounds natural<div class="desc"><code>pip install TTS</code> — Much better than pyttsx3.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="v3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Whisper</strong> — Speech-to-text, local, free<div class="desc">Already in Nox voice assistant via faster-whisper.</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="v4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Bark</strong> — Open-source TTS with emotions, music, sound effects<div class="desc"><code>pip install bark</code> — Can laugh, sigh, sing.</div></div><div class="status todo">TODO</div></div>
+    </div>
+
+    <!-- Coding Assistant -->
+    <div class="section">
+        <h2><span class="emoji">💻</span> Coding Assistants (Free)</h2>
+        <div class="item" data-id="d1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>OpenClaude</strong> — Free Claude Code alternative<div class="desc">Already running. Local AI coding assistant.</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="d2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Continue.dev</strong> — Free Copilot alternative, works with Ollama<div class="desc">VS Code extension. Uses your local models.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="d3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Tabby</strong> — Self-hosted Copilot alternative<div class="desc"><code>docker run tabbyml/tabby serve</code></div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="d4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Aider</strong> — AI pair programming in terminal<div class="desc"><code>pip install aider-chat</code> — Works with Ollama.</div></div><div class="status todo">TODO</div></div>
+    </div>
+
+    <!-- Research / Search -->
+    <div class="section">
+        <h2><span class="emoji">🔍</span> Research & Search (Free)</h2>
+        <div class="item" data-id="r1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>SearXNG</strong> — Self-hosted private search engine<div class="desc">Already running at localhost:8889.</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="r2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Perplexica</strong> — Open-source Perplexity alternative<div class="desc">AI-powered search with citations. Self-hosted.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="r3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Semantic Scholar</strong> — Free AI research paper search<div class="desc"><a href="https://www.semanticscholar.org" target="_blank">semanticscholar.org</a></div></div><div class="tag">WEB</div></div>
+        <div class="item" data-id="r4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Elicit</strong> — AI research assistant, free tier<div class="desc">Summarizes papers, finds relevant research.</div></div><div class="tag">WEB</div></div>
+    </div>
+
+    <!-- Video / Audio -->
+    <div class="section">
+        <h2><span class="emoji">🎬</span> Video & Audio (Free)</h2>
+        <div class="item" data-id="m1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Whisper</strong> — Transcribe any audio/video locally<div class="desc">Already installed. Transcribes meetings, podcasts, etc.</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="m2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>FFmpeg</strong> — Process any audio/video format<div class="desc"><code>brew install ffmpeg</code> — Already installed.</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="m3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>yt-dlp</strong> — Download from YouTube, any site<div class="desc"><code>brew install yt-dlp</code></div></div><div class="status setup">SETUP</div></div>
+        <div class="item" data-id="m4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>SadTalker</strong> — AI talking head from single image<div class="desc">Animate photos with audio. Open-source.</div></div><div class="status todo">TODO</div></div>
+    </div>
+
+    <!-- Automation -->
+    <div class="section">
+        <h2><span class="emoji">⚙️</span> Automation & Agents (Free)</h2>
+        <div class="item" data-id="a1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>OpenClaude + Ollama</strong> — Local AI agent<div class="desc">Already running. JARVIS-style assistant.</div></div><div class="status done">DONE</div></div>
+        <div class="item" data-id="a2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>n8n</strong> — Free Zapier alternative, self-hosted<div class="desc"><code>docker run n8nio/n8n</code> — Automate anything.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="a3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>LangChain</strong> — Build AI apps & agents<div class="desc"><code>pip install langchain</code></div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="a4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>AutoGPT</strong> — Autonomous AI agent<div class="desc">Runs tasks end-to-end without human input.</div></div><div class="status todo">TODO</div></div>
+    </div>
+
+    <!-- Productivity -->
+    <div class="section">
+        <h2><span class="emoji">📋</span> Productivity (Free)</h2>
+        <div class="item" data-id="p1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Obsidian</strong> — Free note-taking with AI plugins<div class="desc">Local markdown notes. Works with Ollama.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="p2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>AppFlowy</strong> — Free Notion alternative<div class="desc">Self-hosted, open-source. No data lock-in.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="p3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Penpot</strong> — Free Figma alternative<div class="desc">Open-source design tool. Self-hosted.</div></div><div class="status todo">TODO</div></div>
+        <div class="item" data-id="p4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Excalidraw</strong> — Free whiteboard/diagramming<div class="desc">Hand-drawn style diagrams. Works offline.</div></div><div class="status todo">TODO</div></div>
+    </div>
+
+    <div class="reset"><button onclick="resetAll()">Reset Checklist</button></div>
+</div>
+
+<script>
+var STORAGE_KEY='ts_free_ai';
+function getChecked(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){return{};}}
+function save(c){localStorage.setItem(STORAGE_KEY,JSON.stringify(c));}
+function toggle(el){var id=el.getAttribute('data-id');var c=getChecked();if(c[id]){delete c[id];el.classList.remove('done');}else{c[id]=true;el.classList.add('done');}save(c);updateProgress();}
+function updateProgress(){var items=document.querySelectorAll('.item');var done=document.querySelectorAll('.item.done');var t=items.length;var n=done.length;var p=t?Math.round(n/t*100):0;document.getElementById('barFill').style.width=p+'%';document.getElementById('pct').textContent=p+'%';document.getElementById('count').textContent=n+'/'+t;}
+function resetAll(){if(!confirm('Reset?'))return;localStorage.removeItem(STORAGE_KEY);document.querySelectorAll('.item').forEach(function(el){el.classList.remove('done');});updateProgress();}
+var checked=getChecked();document.querySelectorAll('.item').forEach(function(el){if(checked[el.getAttribute('data-id')])el.classList.add('done');});updateProgress();
+</script>
+</body>
+</html>

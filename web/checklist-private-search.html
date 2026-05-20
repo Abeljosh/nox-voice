@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Search Engine Checklist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--purple:#8b5cf6;--green:#10b981;--red:#ef4444;--warm:#f59e0b}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding:40px 20px}
+
+.container{max-width:700px;margin:0 auto}
+
+.header{text-align:center;margin-bottom:40px}
+.header h1{font-size:28px;font-weight:300;margin-bottom:8px;background:linear-gradient(135deg,var(--purple),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header p{color:var(--dim);font-size:13px}
+
+.progress{background:#111;border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.progress .bar{flex:1;height:6px;background:#1a1a1a;border-radius:3px;overflow:hidden}
+.progress .bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--green));border-radius:3px;transition:width .5s}
+.progress .pct{font-size:18px;font-weight:700;color:var(--purple);min-width:50px;text-align:right}
+.progress .count{font-size:11px;color:var(--dim)}
+
+.section{margin-bottom:32px}
+.section h2{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section h2 .emoji{font-size:16px}
+
+.item{background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:all .2s}
+.item:hover{border-color:#222}
+.item.done{border-color:rgba(16,185,129,0.3)}
+.item.done .text{color:var(--dim);text-decoration:line-through}
+
+.item .check{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;margin-top:1px}
+.item.done .check{border-color:var(--green);background:rgba(16,185,129,0.1)}
+.item.done .check::after{content:'✓';color:var(--green);font-size:11px;font-weight:700}
+
+.item .text{font-size:12px;line-height:1.5}
+.item .text strong{color:var(--text)}
+.item .text .desc{color:var(--dim);font-size:11px;margin-top:2px}
+.item .text a{color:var(--purple);text-decoration:none}
+.item .text a:hover{text-decoration:underline}
+
+.item .tag{font-size:9px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;color:var(--dim);margin-left:auto;flex-shrink:0}
+.item .tag.essential{border-color:var(--red);color:var(--red)}
+.item .tag.recommended{border-color:var(--warm);color:var(--warm)}
+.item .tag.optional{border-color:var(--dim);color:var(--dim)}
+
+.reset{text-align:center;margin-top:24px}
+.reset button{background:transparent;border:1px solid var(--border);border-radius:6px;padding:8px 16px;color:var(--dim);font-family:inherit;font-size:11px;cursor:pointer;transition:all .2s}
+.reset button:hover{border-color:var(--red);color:var(--red)}
+
+.back{display:inline-block;color:var(--dim);text-decoration:none;font-size:11px;margin-bottom:20px}
+.back:hover{color:var(--text)}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="back">← Back to Nox</a>
+
+    <div class="header">
+        <h1>Ditch Google: Private Search Engine Checklist</h1>
+        <p>Build your own private, tracking-free search experience</p>
+    </div>
+
+    <div class="progress">
+        <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+        <div class="pct" id="pct">0%</div>
+        <div class="count" id="count">0/0</div>
+    </div>
+
+    <!-- Step 1: Choose Your Search Engine -->
+    <div class="section">
+        <h2><span class="emoji">🔍</span> Step 1: Choose Your Private Search Engine</h2>
+        <div class="item" data-id="s1" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>SearXNG</strong> — Open-source meta search engine. Aggregates results from 70+ sources without tracking. <a href="https://docs.searxng.org/" target="_blank">docs.searxng.org</a><div class="desc">Best overall choice. Self-host or use public instances.</div></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="s2" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Whoogle</strong> — Self-hosted Google proxy. No ads, no tracking, no JavaScript. <a href="https://github.com/benbusby/whoogle-search" target="_blank">GitHub</a><div class="desc">If you want Google results without Google tracking.</div></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="s3" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Brave Search</strong> — Independent index, no tracking. Free to use. <a href="https://search.brave.com" target="_blank">search.brave.com</a><div class="desc">Good option if you don't want to self-host.</div></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+        <div class="item" data-id="s4" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>DuckDuckGo</strong> — Privacy-focused, uses Bing index. <a href="https://duckduckgo.com" target="_blank">duckduckgo.com</a><div class="desc">Easy switch, but still US-based and uses Microsoft services.</div></div>
+            <div class="tag optional">Optional</div>
+        </div>
+        <div class="item" data-id="s5" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Mojeek</strong> — Truly independent crawler and index. UK-based. <a href="https://mojeek.com" target="_blank">mojeek.com</a><div class="desc">Only search engine with its own index besides Google/Bing/Yandex.</div></div>
+            <div class="tag optional">Optional</div>
+        </div>
+    </div>
+
+    <!-- Step 2: Self-Host -->
+    <div class="section">
+        <h2><span class="emoji">🖥️</span> Step 2: Self-Host Your Search Engine</h2>
+        <div class="item" data-id="h1" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Install Docker</strong> — Required for running SearXNG/Whoogle locally. <a href="https://docs.docker.com/get-docker/" target="_blank">Get Docker</a></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="h2" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Deploy SearXNG with Docker</strong><div class="desc"><code>docker run -d --name searxng -p 8080:8080 searxng/searxng</code></div></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="h3" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Configure SearXNG settings.yml</strong> — Set instance name, enable/disable engines, set safe search<div class="desc">Located in <code>/etc/searxng/settings.yml</code></div></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="h4" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Set SearXNG as default browser search</strong><div class="desc">Firefox: Settings → Search → Add engine. Chrome: Settings → Search engine → Manage.</div></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="h5" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Deploy Whoogle (optional)</strong><div class="desc"><code>docker run -d --name whoogle -p 5000:5000 benbusby/whoogle-search</code></div></div>
+            <div class="tag optional">Optional</div>
+        </div>
+    </div>
+
+    <!-- Step 3: Browser Privacy -->
+    <div class="section">
+        <h2><span class="emoji">🌐</span> Step 3: Browser Privacy Setup</h2>
+        <div class="item" data-id="b1" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Switch to Firefox or Brave</strong> — Chrome tracks everything. Firefox is fully open-source.</div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="b2" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Install uBlock Origin</strong> — Best ad/tracker blocker. <a href="https://ublockorigin.com/" target="_blank">ublockorigin.com</a></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="b3" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Install Privacy Badger</strong> — EFF's tracker blocker. Learns what to block. <a href="https://privacybadger.org/" target="_blank">privacybadger.org</a></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+        <div class="item" data-id="b4" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Disable third-party cookies</strong><div class="desc">Firefox: Settings → Privacy → Custom → All third-party cookies</div></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="b5" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Enable DNS-over-HTTPS</strong> — Prevents ISP from seeing your searches<div class="desc">Firefox: Settings → Network → Enable DNS over HTTPS</div></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+        <div class="item" data-id="b6" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Use a private DNS</strong> — Quad9 (9.9.9.9), Cloudflare (1.1.1.1), or NextDNS<div class="desc">Change in System Preferences → Network → DNS</div></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+    </div>
+
+    <!-- Step 4: Ditch Google Services -->
+    <div class="section">
+        <h2><span class="emoji">🚫</span> Step 4: Ditch Google Services</h2>
+        <div class="item" data-id="g1" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Replace Gmail</strong> — <a href="https://proton.me/mail" target="_blank">ProtonMail</a> (encrypted), <a href="https://tuta.com" target="_blank">Tuta</a>, or <a href="https://mailbox.org" target="_blank">Mailbox.org</a></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="g2" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Replace Google Drive</strong> — <a href="https://proton.me/drive" target="_blank">Proton Drive</a>, <a href="https://nextcloud.com" target="_blank">Nextcloud</a> (self-host), or <a href="https://filen.io" target="_blank">Filen</a></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+        <div class="item" data-id="g3" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Replace Google Maps</strong> — <a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a>, <a href="https://organicmaps.app" target="_blank">Organic Maps</a> (offline)</div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+        <div class="item" data-id="g4" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Replace Google Chrome</strong> — <a href="https://www.mozilla.org/firefox/" target="_blank">Firefox</a>, <a href="https://brave.com" target="_blank">Brave</a>, or <a href="https://librewolf.net" target="_blank">LibreWolf</a></div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="g5" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Replace YouTube</strong> — <a href="https://piped.video" target="_blank">Piped</a> or <a href="https://invidious.io" target="_blank">Invidious</a> (privacy frontends)</div>
+            <div class="tag optional">Optional</div>
+        </div>
+        <div class="item" data-id="g6" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Replace Google Translate</strong> — <a href="https://www.deepl.com/translator" target="_blank">DeepL</a> or <a href="https://lingva.ml" target="_blank">Lingva Translate</a></div>
+            <div class="tag optional">Optional</div>
+        </div>
+    </div>
+
+    <!-- Step 5: VPN & Network -->
+    <div class="section">
+        <h2><span class="emoji">🔒</span> Step 5: VPN & Network Privacy</h2>
+        <div class="item" data-id="v1" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Use a VPN</strong> — <a href="https://mullvad.net" target="_blank">Mullvad</a> (no email needed, accepts cash), <a href="https://protonvpn.com" target="_blank">ProtonVPN</a> (free tier)</div>
+            <div class="tag essential">Essential</div>
+        </div>
+        <div class="item" data-id="v2" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Use Tor for sensitive searches</strong> — <a href="https://www.torproject.org" target="_blank">torproject.org</a><div class="desc">Slower but maximum anonymity. Use for sensitive topics.</div></div>
+            <div class="tag optional">Optional</div>
+        </div>
+        <div class="item" data-id="v3" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Block WebRTC leaks</strong> — Prevents real IP leaking through browser<div class="desc">Firefox: <code>about:config</code> → <code>media.peerconnection.enabled</code> → false</div></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+    </div>
+
+    <!-- Step 6: Advanced -->
+    <div class="section">
+        <h2><span class="emoji">⚙️</span> Step 6: Advanced Privacy</h2>
+        <div class="item" data-id="a1" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Use container tabs</strong> — Firefox Multi-Account Containers isolates sites<div class="desc">Prevents cross-site tracking between Google, Facebook, etc.</div></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+        <div class="item" data-id="a2" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Clear data on close</strong> — Auto-delete cookies and history when browser closes<div class="desc">Firefox: Settings → Privacy → Delete cookies and site data on close</div></div>
+            <div class="tag recommended">Recommended</div>
+        </div>
+        <div class="item" data-id="a3" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Disable autofill</strong> — Prevents browser from storing form data<div class="desc">Firefox: Settings → Privacy → Autofill addresses → Off</div></div>
+            <div class="tag optional">Optional</div>
+        </div>
+        <div class="item" data-id="a4" onclick="toggle(this)">
+            <div class="check"></div>
+            <div class="text"><strong>Use email aliases</strong> — <a href="https://simplelogin.io" target="_blank">SimpleLogin</a> or <a href="https://addy.io" target="_blank">addy.io</a><div class="desc">Hide your real email when signing up for services.</div></div>
+            <div class="tag optional">Optional</div>
+        </div>
+    </div>
+
+    <div class="reset">
+        <button onclick="resetAll()">Reset Checklist</button>
+    </div>
+</div>
+
+<script>
+var STORAGE_KEY='ts_checklist';
+
+function getChecked(){
+    try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){return{};}
+}
+
+function save(checked){localStorage.setItem(STORAGE_KEY,JSON.stringify(checked));}
+
+function toggle(el){
+    var id=el.getAttribute('data-id');
+    var checked=getChecked();
+    if(checked[id]){delete checked[id];el.classList.remove('done');}
+    else{checked[id]=true;el.classList.add('done');}
+    save(checked);
+    updateProgress();
+}
+
+function updateProgress(){
+    var items=document.querySelectorAll('.item');
+    var done=document.querySelectorAll('.item.done');
+    var total=items.length;
+    var count=done.length;
+    var pct=total?Math.round(count/total*100):0;
+    document.getElementById('barFill').style.width=pct+'%';
+    document.getElementById('pct').textContent=pct+'%';
+    document.getElementById('count').textContent=count+'/'+total;
+}
+
+function resetAll(){
+    if(!confirm('Reset all progress?'))return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('.item').forEach(function(el){el.classList.remove('done');});
+    updateProgress();
+}
+
+// Load saved state
+var checked=getChecked();
+document.querySelectorAll('.item').forEach(function(el){
+    var id=el.getAttribute('data-id');
+    if(checked[id])el.classList.add('done');
+});
+updateProgress();
+</script>
+</body>
+</html>

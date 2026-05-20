@@ -1,13 +1,33 @@
 {
   "wake_word": "nox",
-  "ollama_model": "qwen2.5:14b",
+  "models": {
+    "fast": "qwen2.5:3b",
+    "balanced": "qwen2.5:7b",
+    "smart": "qwen2.5:14b",
+    "reasoning": "deepseek-r1:14b",
+    "coding": "mistral",
+    "creative": "llama3.2",
+    "google": "gemma3:4b",
+    "uncensored": "dolphin3"
+  },
+  "default_model": "qwen2.5:3b",
   "ollama_url": "http://localhost:11434/api/chat",
   "whisper_model": "base",
-  "tts_rate": 185,
-  "tts_volume": 0.9,
-  "tts_voice": "samantha",
+  "tts": {
+    "engine": "coqui",
+    "fallback": "pyttsx3",
+    "rate": 185,
+    "volume": 0.9,
+    "voice": "samantha"
+  },
   "max_history": 10,
   "max_response_length": 300,
   "silence_threshold": 0.01,
-  "silence_limit": 1.5
+  "silence_limit": 1.5,
+  "tools": {
+    "yt_dlp": true,
+    "ffmpeg": true,
+    "searxng": "http://localhost:8889",
+    "coqui_tts": true
+  }
 }

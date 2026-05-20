@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Nox Mobile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            color: #00ff88;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .header p {
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .status-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .status-card.active {
+            border-color: #00ff88;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .status-card .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .status-card .label {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .status-card .value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .status-card.active .value {
+            color: #00ff88;
+        }
+
+        .ea-list {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .ea-list h2 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #00ff88;
+        }
+
+        .ea-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .ea-item:last-child {
+            border-bottom: none;
+        }
+
+        .ea-item .name {
+            font-weight: bold;
+        }
+
+        .ea-item .pair {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .ea-item .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+
+        .ea-item .status.ready {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #1a1a1a;
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #333;
+        }
+
+        .control-btn {
+            background: #333;
+            border: none;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .control-btn:active {
+            background: #00ff88;
+            color: #000;
+        }
+
+        .trade-btn {
+            background: #00ff88;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .profit-display {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #00ff88;
+        }
+
+        .profit-display .label {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .profit-display .amount {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .profit-display .change {
+            font-size: 1em;
+            color: #00ff88;
+            margin-top: 10px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .action-btn {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .action-btn:active {
+            background: #333;
+        }
+
+        .action-btn .icon {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .action-btn .label {
+            font-size: 0.8em;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>NOX</h1>
+        <p>AI Trading Assistant</p>
+    </div>
+
+    <div class="profit-display">
+        <div class="label">ACCOUNT BALANCE</div>
+        <div class="amount" id="balance">$0.77</div>
+        <div class="change">+$0.00 (0.00%)</div>
+    </div>
+
+    <div class="status-grid">
+        <div class="status-card active">
+            <div class="icon">🤖</div>
+            <div class="label">AI Brain</div>
+            <div class="value">ACTIVE</div>
+        </div>
+        <div class="status-card active">
+            <div class="icon">📈</div>
+            <div class="label">EAs</div>
+            <div class="value">21</div>
+        </div>
+        <div class="status-card active">
+            <div class="icon">🎯</div>
+            <div class="label">Win Rate</div>
+            <div class="value">65%</div>
+        </div>
+        <div class="status-card active">
+            <div class="icon">💰</div>
+            <div class="label">Today</div>
+            <div class="value">+$0.00</div>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <div class="action-btn" onclick="startTrading()">
+            <div class="icon">▶️</div>
+            <div class="label">Start</div>
+        </div>
+        <div class="action-btn" onclick="stopTrading()">
+            <div class="icon">⏹️</div>
+            <div class="label">Stop</div>
+        </div>
+        <div class="action-btn" onclick="refreshData()">
+            <div class="icon">🔄</div>
+            <div class="label">Refresh</div>
+        </div>
+        <div class="action-btn" onclick="viewCharts()">
+            <div class="icon">📊</div>
+            <div class="label">Charts</div>
+        </div>
+        <div class="action-btn" onclick="viewHistory()">
+            <div class="icon">📜</div>
+            <div class="label">History</div>
+        </div>
+        <div class="action-btn" onclick="openSettings()">
+            <div class="icon">⚙️</div>
+            <div class="label">Settings</div>
+        </div>
+    </div>
+
+    <div class="ea-list">
+        <h2>Active EAs</h2>
+        <div class="ea-item">
+            <div>
+                <div class="name">TrendMagnet_v3</div>
+                <div class="pair">BTCUSD • M1</div>
+            </div>
+            <div class="status ready">Ready</div>
+        </div>
+        <div class="ea-item">
+            <div>
+                <div class="name">NoisyEA</div>
+                <div class="pair">XAUUSD • M1</div>
+            </div>
+            <div class="status ready">Ready</div>
+        </div>
+        <div class="ea-item">
+            <div>
+                <div class="name">SemiHFT</div>
+                <div class="pair">XAUUSD • M1</div>
+            </div>
+            <div class="status ready">Ready</div>
+        </div>
+        <div class="ea-item">
+            <div>
+                <div class="name">AllPairs</div>
+                <div class="pair">80+ pairs • M5</div>
+            </div>
+            <div class="status ready">Ready</div>
+        </div>
+        <div class="ea-item">
+            <div>
+                <div class="name">NewsHFT</div>
+                <div class="pair">News • M1</div>
+            </div>
+            <div class="status ready">Ready</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" onclick="voiceCommand()">🎤</button>
+        <button class="control-btn trade-btn" onclick="startTrading()">TRADE</button>
+        <button class="control-btn" onclick="openDashboard()">📊</button>
+    </div>
+
+    <script>
+        // Auto-refresh every 30 seconds
+        setInterval(refreshData, 30000);
+
+        function refreshData() {
+            fetch('/api/system')
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('balance').textContent = '$' + (data.balance || 0.77).toFixed(2);
+                })
+                .catch(() => {});
+        }
+
+        function startTrading() {
+            fetch('/api/start', {method: 'POST'})
+                .then(() => alert('Trading started!'))
+                .catch(() => alert('Error starting trading'));
+        }
+
+        function stopTrading() {
+            fetch('/api/stop', {method: 'POST'})
+                .then(() => alert('Trading stopped!'))
+                .catch(() => alert('Error stopping trading'));
+        }
+
+        function voiceCommand() {
+            if ('webkitSpeechRecognition' in window) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                recognition.onresult = function(event) {
+                    const command = event.results[0][0].transcript;
+                    fetch('/api/voice', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({command: command})
+                    });
+                };
+                recognition.start();
+            } else {
+                alert('Voice not supported');
+            }
+        }
+
+        function viewCharts() {
+            window.open('/charts', '_blank');
+        }
+
+        function viewHistory() {
+            window.open('/history', '_blank');
+        }
+
+        function openSettings() {
+            window.open('/settings', '_blank');
+        }
+
+        function openDashboard() {
+            window.open('/', '_blank');
+        }
+
+        // Initial refresh
+        refreshData();
+    </script>
+</body>
+</html>

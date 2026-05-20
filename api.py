@@ -49,6 +49,18 @@ def soul():
 def suicide_depression():
     return send_from_directory('web', 'suicide-depression.html')
 
+@app.route('/checklist')
+def checklist():
+    return send_from_directory('web', 'checklist-private-search.html')
+
+@app.route('/checklist/build')
+def checklist_build():
+    return send_from_directory('web', 'checklist-build-search.html')
+
+@app.route('/checklist/free-ai')
+def checklist_free_ai():
+    return send_from_directory('web', 'checklist-free-ai.html')
+
 # ── System ──
 @app.route('/api/system')
 def system_info():
@@ -318,9 +330,104 @@ def chat():
 def models():
     try:
         r = requests.get('http://127.0.0.1:11434/api/tags')
-        return jsonify(r.json())
+        data = r.json()
+        # Add model categories
+        model_map = {
+            'qwen2.5:3b': {'category': 'fast', 'desc': 'Fast responses'},
+            'qwen2.5:7b': {'category': 'balanced', 'desc': 'Balanced speed/quality'},
+            'qwen2.5:14b': {'category': 'smart', 'desc': 'Best quality'},
+            'deepseek-r1:14b': {'category': 'reasoning', 'desc': 'Deep reasoning'},
+            'mistral': {'category': 'coding', 'desc': 'Best for code'},
+            'llama3.2': {'category': 'creative', 'desc': 'Creative writing'},
+            'gemma3:4b': {'category': 'google', 'desc': 'Google model'},
+            'dolphin3': {'category': 'uncensored', 'desc': 'No filters'},
+        }
+        for m in data.get('models', []):
+            name = m.get('name', '')
+            if name in model_map:
+                m.update(model_map[name])
+        return jsonify(data)
     except:
         return jsonify({'models': []})
+
+# ── YouTube Download ──
+@app.route('/api/youtube/download', methods=['POST'])
+def youtube_download():
+    url = request.json.get('url', '')
+    format_type = request.json.get('format', 'audio')  # audio or video
+    if not url:
+        return jsonify({'error': 'No URL provided'})
+    try:
+        output_dir = os.path.expanduser('~/Downloads')
+        if format_type == 'audio':
+            cmd = f'yt-dlp -x --audio-format mp3 -o "{output_dir}/%(title)s.%(ext)s" "{url}"'
+        else:
+            cmd = f'yt-dlp -f "bestvideo[height<=1080]+bestaudio/best[height<=1080]" -o "{output_dir}/%(title)s.%(ext)s" "{url}"'
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=300)
+        return jsonify({'stdout': result.stdout, 'stderr': result.stderr})
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+# ── YouTube Info ──
+@app.route('/api/youtube/info')
+def youtube_info():
+    url = request.args.get('url', '')
+    if not url:
+        return jsonify({'error': 'No URL provided'})
+    try:
+        result = subprocess.run(f'yt-dlp --dump-json "{url}"', shell=True, capture_output=True, text=True, timeout=30)
+        if result.returncode == 0:
+            import json
+            data = json.loads(result.stdout)
+            return jsonify({
+                'title': data.get('title', ''),
+                'duration': data.get('duration', 0),
+                'uploader': data.get('uploader', ''),
+                'view_count': data.get('view_count', 0),
+                'description': data.get('description', '')[:500]
+            })
+        return jsonify({'error': 'Failed to get info'})
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+# ── SearXNG Search ──
+@app.route('/api/searxng')
+def searxng_search():
+    q = request.args.get('q', '')
+    if not q:
+        return jsonify([])
+    try:
+        r = requests.get(f'http://localhost:8889/search?q={q}&format=json', timeout=10)
+        return jsonify(r.json().get('results', [])[:10])
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+# ── TTS ──
+@app.route('/api/tts', methods=['POST'])
+def text_to_speech():
+    text = request.json.get('text', '')
+    engine = request.json.get('engine', 'pyttsx3')
+    if not text:
+        return jsonify({'error': 'No text provided'})
+    try:
+        if engine == 'coqui':
+            # Use Coqui TTS
+            import tempfile
+            output = tempfile.mktemp(suffix='.wav')
+            result = subprocess.run(
+                ['python3', '-c', f'''
+from TTS.api import TTS
+tts = TTS(model_name="tts_models/en/ljspeech/tacotron2-DDC", progress_bar=False)
+tts.tts_to_file(text="{text.replace(chr(34), chr(92)+chr(34))}", file_path="{output}")
+'''],
+                capture_output=True, text=True, timeout=60
+            )
+            if os.path.exists(output):
+                return jsonify({'audio': output, 'engine': 'coqui'})
+        # Fallback to pyttsx3
+        return jsonify({'engine': 'pyttsx3', 'text': text})
+    except Exception as e:
+        return jsonify({'error': str(e)})
 
 # ── Weather ──
 @app.route('/api/weather')

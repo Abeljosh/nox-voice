@@ -191,8 +191,12 @@ tr:hover td{background:#0d0d0d}
 
             <!-- Search -->
             <div class="page" id="page-search">
-                <div style="display:flex;gap:8px;margin-bottom:16px">
+                <div style="display:flex;gap:8px;margin-bottom:8px">
                     <input type="text" class="ci" id="search-input" placeholder="Search the web..." style="flex:1">
+                    <select id="search-source" style="background:#111;border:1px solid var(--border);border-radius:6px;padding:8px;color:var(--text);font-size:11px">
+                        <option value="searxng">SearXNG (Private)</option>
+                        <option value="duckduckgo">DuckDuckGo</option>
+                    </select>
                     <button class="btn" onclick="webSearch()">Search</button>
                 </div>
                 <div id="search-results"></div>
@@ -267,7 +271,7 @@ tr:hover td{background:#0d0d0d}
             <!-- Settings -->
             <div class="page" id="page-settings">
                 <div class="form">
-                    <label>AI Model</label><select id="set-model"><option value="qwen2.5:3b">Qwen2.5 3B (Fast)</option><option value="qwen2.5:7b">Qwen2.5 7B (Balanced)</option><option value="qwen2.5:14b">Qwen2.5 14B (Smart)</option></select>
+                    <label>AI Model</label><select id="set-model"><option value="qwen2.5:3b">Qwen2.5 3B (Fast)</option><option value="qwen2.5:7b">Qwen2.5 7B (Balanced)</option><option value="qwen2.5:14b">Qwen2.5 14B (Smart)</option><option value="llama3.2">Llama 3.2 (Creative)</option><option value="mistral">Mistral (Coding)</option><option value="gemma3:4b">Gemma 3 4B (Google)</option><option value="dolphin3">Dolphin 3 (Uncensored)</option></select>
                     <label>Voice</label><select id="set-voice"><option value="off">Off</option><option value="on">On</option></select>
                     <button class="btn" onclick="saveSettings()" style="align-self:flex-start">Save</button>
                 </div>
@@ -376,8 +380,18 @@ document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key===
 // ── Search ──
 async function webSearch(){
     const q=document.getElementById('search-input').value.trim();if(!q)return;
-    try{const r=await fetch('/api/search?q='+encodeURIComponent(q));const d=await r.json();
-    document.getElementById('search-results').innerHTML=d.map(r=>`<div class="card" style="margin-bottom:8px"><a href="${r.href}" target="_blank" style="color:var(--text);text-decoration:none;font-weight:600;font-size:12px">${esc(r.title)}</a><p style="margin-top:3px;font-size:11px;color:var(--dim)">${esc(r.body)}</p></div>`).join('')||'<p style="color:var(--dim)">No results</p>';}catch(e){}
+    const source=document.getElementById('search-source').value;
+    try{
+        let results=[];
+        if(source==='searxng'){
+            const r=await fetch('/api/searxng?q='+encodeURIComponent(q));const d=await r.json();
+            results=d.map(r=>`<div class="card" style="margin-bottom:8px"><a href="${r.url}" target="_blank" style="color:var(--text);text-decoration:none;font-weight:600;font-size:12px">${esc(r.title)}</a><p style="margin-top:3px;font-size:11px;color:var(--dim)">${esc(r.content||'')}</p></div>`);
+        }else{
+            const r=await fetch('/api/search?q='+encodeURIComponent(q));const d=await r.json();
+            results=d.map(r=>`<div class="card" style="margin-bottom:8px"><a href="${r.href}" target="_blank" style="color:var(--text);text-decoration:none;font-weight:600;font-size:12px">${esc(r.title)}</a><p style="margin-top:3px;font-size:11px;color:var(--dim)">${esc(r.body)}</p></div>`);
+        }
+        document.getElementById('search-results').innerHTML=results.join('')||'<p style="color:var(--dim)">No results</p>';
+    }catch(e){}
 }
 document.getElementById('search-input').addEventListener('keydown',e=>{if(e.key==='Enter')webSearch()});
 

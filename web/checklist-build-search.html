@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Private Search Engine</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--purple:#8b5cf6;--green:#10b981;--red:#ef4444;--warm:#f59e0b;--blue:#3b82f6}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding:40px 20px}
+
+.container{max-width:700px;margin:0 auto}
+
+.header{text-align:center;margin-bottom:40px}
+.header h1{font-size:28px;font-weight:300;margin-bottom:8px;background:linear-gradient(135deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header p{color:var(--dim);font-size:13px}
+
+.progress{background:#111;border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.progress .bar{flex:1;height:6px;background:#1a1a1a;border-radius:3px;overflow:hidden}
+.progress .bar-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:3px;transition:width .5s}
+.progress .pct{font-size:18px;font-weight:700;color:var(--blue);min-width:50px;text-align:right}
+.progress .count{font-size:11px;color:var(--dim)}
+
+.phase{margin-bottom:8px;padding:12px 16px;background:#0d0d0d;border:1px solid var(--border);border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s}
+.phase:hover{border-color:#222}
+.phase .emoji{font-size:18px}
+.phase h2{font-size:13px;font-weight:600;flex:1}
+.phase .tag{font-size:9px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;color:var(--dim)}
+.phase .arrow{color:var(--dim);transition:transform .2s}
+.phase.open .arrow{transform:rotate(90deg)}
+
+.section{display:none;margin-bottom:24px;padding-left:20px}
+.section.show{display:block}
+
+.item{background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:all .2s}
+.item:hover{border-color:#222}
+.item.done{border-color:rgba(16,185,129,0.3)}
+.item.done .text{color:var(--dim);text-decoration:line-through}
+
+.item .check{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;margin-top:1px}
+.item.done .check{border-color:var(--green);background:rgba(16,185,129,0.1)}
+.item.done .check::after{content:'✓';color:var(--green);font-size:11px;font-weight:700}
+
+.item .text{font-size:12px;line-height:1.5;flex:1}
+.item .text strong{color:var(--text)}
+.item .text .desc{color:var(--dim);font-size:11px;margin-top:2px}
+.item .text code{background:#1a1a1a;padding:1px 5px;border-radius:3px;font-size:10px;color:var(--purple)}
+.item .text a{color:var(--blue);text-decoration:none}
+.item .text a:hover{text-decoration:underline}
+
+.item .tag{font-size:9px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;color:var(--dim);flex-shrink:0}
+.item .tag.phase1{border-color:var(--blue);color:var(--blue)}
+.item .tag.phase2{border-color:var(--purple);color:var(--purple)}
+.item .tag.phase3{border-color:var(--green);color:var(--green)}
+.item .tag.phase4{border-color:var(--warm);color:var(--warm)}
+
+.cmd{background:#111;border:1px solid var(--border);border-radius:4px;padding:8px 10px;margin-top:6px;font-family:monospace;font-size:11px;color:var(--green);overflow-x:auto}
+
+.reset{text-align:center;margin-top:24px}
+.reset button{background:transparent;border:1px solid var(--border);border-radius:6px;padding:8px 16px;color:var(--dim);font-family:inherit;font-size:11px;cursor:pointer;transition:all .2s}
+.reset button:hover{border-color:var(--red);color:var(--red)}
+
+.back{display:inline-block;color:var(--dim);text-decoration:none;font-size:11px;margin-bottom:20px}
+.back:hover{color:var(--text)}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <a href="/" class="back">← Back to Nox</a>
+
+    <div class="header">
+        <h1>Build Your Own Private Search Engine</h1>
+        <p>Complete guide to creating a self-hosted, private search engine</p>
+    </div>
+
+    <div class="progress">
+        <div class="bar"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+        <div class="pct" id="pct">0%</div>
+        <div class="count" id="count">0/0</div>
+    </div>
+
+    <!-- Phase 1: Planning -->
+    <div class="phase" onclick="togglePhase('p1',this)"><div class="emoji">📋</div><h2>Phase 1: Planning & Setup</h2><div class="tag">8 items</div><div class="arrow">▶</div></div>
+    <div class="section" id="p1">
+        <div class="item" data-id="p1-1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Choose your approach</strong><div class="desc">SearXNG (meta-search, aggregates results), Whoogle (Google proxy), or custom build</div></div><div class="tag phase1">Phase 1</div></div>
+        <div class="item" data-id="p1-2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Get a server</strong><div class="desc">VPS (Hetzner $4/mo, DigitalOcean $6/mo, Vultr $3.50/mo) or local machine</div></div><div class="tag phase1">Phase 1</div></div>
+        <div class="item" data-id="p1-3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Register a domain</strong><div class="desc">Namecheap, Cloudflare Registrar, Porkbun. Use privacy registrar.</div></div><div class="tag phase1">Phase 1</div></div>
+        <div class="item" data-id="p1-4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Point DNS to your server</strong><div class="desc">A record → your server IP. Use Cloudflare for free DNS + DDoS protection.</div></div><div class="tag phase1">Phase 1</div></div>
+        <div class="item" data-id="p1-5" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Install Ubuntu/Debian on server</strong><div class="desc">Ubuntu 22.04 LTS recommended. Most tutorials and packages support it.</div></div><div class="tag phase1">Phase 1</div></div>
+        <div class="item" data-id="p1-6" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Secure your server</strong><div class="desc">SSH key auth, disable root login, fail2ban, UFW firewall</div></div><div class="tag phase1">Phase 1</div></div>
+        <div class="item" data-id="p1-7" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Install Docker & Docker Compose</strong><div class="desc"><code>curl -fsSL https://get.docker.com | sh</code></div></div><div class="tag phase1">Phase 1</div></div>
+        <div class="item" data-id="p1-8" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Install Nginx or Caddy</strong><div class="desc">Reverse proxy for SSL termination. Caddy auto-configures HTTPS.</div></div><div class="tag phase1">Phase 1</div></div>
+    </div>
+
+    <!-- Phase 2: Deploy SearXNG -->
+    <div class="phase" onclick="togglePhase('p2',this)"><div class="emoji">🔍</div><h2>Phase 2: Deploy SearXNG</h2><div class="tag">10 items</div><div class="arrow">▶</div></div>
+    <div class="section" id="p2">
+        <div class="item" data-id="p2-1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Clone SearXNG repository</strong><div class="cmd">git clone https://github.com/searxng/searxng.git</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Create docker-compose.yml</strong><div class="desc">Define SearXNG + Redis services</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Configure settings.yml</strong><div class="desc">Set instance name, secret key, enable/disable search engines</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Enable search engines</strong><div class="desc">DuckDuckGo, Brave, Wikipedia, Wolfram Alpha, etc. Disable Google for privacy.</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-5" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Set safe search level</strong><div class="desc">0=none, 1=moderate, 2=strict. Configure in settings.yml</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-6" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Configure rate limiting</strong><div class="desc">Prevent abuse. Set max requests per IP per minute.</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-7" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Start SearXNG container</strong><div class="cmd">docker-compose up -d</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-8" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Verify it works</strong><div class="desc">Visit http://localhost:8080 and test a search</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-9" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Set up Nginx reverse proxy</strong><div class="desc">Proxy requests from your domain to SearXNG</div></div><div class="tag phase2">Phase 2</div></div>
+        <div class="item" data-id="p2-10" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Enable HTTPS with Let's Encrypt</strong><div class="desc">Certbot or Caddy auto-configures SSL</div></div><div class="tag phase2">Phase 2</div></div>
+    </div>
+
+    <!-- Phase 3: Customize -->
+    <div class="phase" onclick="togglePhase('p3',this)"><div class="emoji">🎨</div><h2>Phase 3: Customize & Brand</h2><div class="tag">8 items</div><div class="arrow">▶</div></div>
+    <div class="section" id="p3">
+        <div class="item" data-id="p3-1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Custom theme/colors</strong><div class="desc">Edit <code>/etc/searxng/settings.yml</code> → ui section. Dark theme recommended.</div></div><div class="tag phase3">Phase 3</div></div>
+        <div class="item" data-id="p3-2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Add custom logo</strong><div class="desc">Place logo in <code>static/themes/simple/img/</code></div></div><div class="tag phase3">Phase 3</div></div>
+        <div class="item" data-id="p3-3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Set instance name</strong><div class="desc">Change "SearXNG" to your brand name in settings.yml</div></div><div class="tag phase3">Phase 3</div></div>
+        <div class="item" data-id="p3-4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Configure categories</strong><div class="desc">General, Images, Videos, News, Maps, IT, Science, etc.</div></div><div class="tag phase3">Phase 3</div></div>
+        <div class="item" data-id="p3-5" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Add bangs/shortcuts</strong><div class="desc">!g for Google, !yt for YouTube, !w for Wikipedia, etc.</div></div><div class="tag phase3">Phase 3</div></div>
+        <div class="item" data-id="p3-6" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Enable autocomplete</strong><div class="desc">Set <code>autocomplete: "google"</code> or <code>"duckduckgo"</code> in settings</div></div><div class="tag phase3">Phase 3</div></div>
+        <div class="item" data-id="p3-7" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Configure API access</strong><div class="desc">Enable JSON API for programmatic searches</div></div><div class="tag phase3">Phase 3</div></div>
+        <div class="item" data-id="p3-8" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Add privacy policy page</strong><div class="desc">Required if public. State: no logs, no tracking, no ads.</div></div><div class="tag phase3">Phase 3</div></div>
+    </div>
+
+    <!-- Phase 4: Maintain -->
+    <div class="phase" onclick="togglePhase('p4',this)"><div class="emoji">🔧</div><h2>Phase 4: Maintain & Scale</h2><div class="tag">8 items</div><div class="arrow">▶</div></div>
+    <div class="section" id="p4">
+        <div class="item" data-id="p4-1" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Set up automatic updates</strong><div class="desc"><code>docker-compose pull && docker-compose up -d</code> via cron</div></div><div class="tag phase4">Phase 4</div></div>
+        <div class="item" data-id="p4-2" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Configure backups</strong><div class="desc">Backup settings.yml, docker-compose.yml, and custom files</div></div><div class="tag phase4">Phase 4</div></div>
+        <div class="item" data-id="p4-3" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Set up monitoring</strong><div class="desc">Uptime Kuma, UptimeRobot (free), or healthchecks.io</div></div><div class="tag phase4">Phase 4</div></div>
+        <div class="item" data-id="p4-4" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Enable logging</strong><div class="desc">Track errors without tracking users. Docker logs + logrotate.</div></div><div class="tag phase4">Phase 4</div></div>
+        <div class="item" data-id="p4-5" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Add Redis caching</strong><div class="desc">Already included in docker-compose. Improves response time.</div></div><div class="tag phase4">Phase 4</div></div>
+        <div class="item" data-id="p4-6" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Scale with multiple instances</strong><div class="desc">Run multiple SearXNG containers behind load balancer for high traffic</div></div><div class="tag phase4">Phase 4</div></div>
+        <div class="item" data-id="p4-7" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Share with community</strong><div class="desc">Add to SearXNG instance list: github.com/searxng/searxng-instances</div></div><div class="tag phase4">Phase 4</div></div>
+        <div class="item" data-id="p4-8" onclick="toggle(this)"><div class="check"></div><div class="text"><strong>Set as default browser search</strong><div class="desc">Firefox: Settings → Search → Add engine with your URL</div></div><div class="tag phase4">Phase 4</div></div>
+    </div>
+
+    <div class="reset">
+        <button onclick="resetAll()">Reset Checklist</button>
+    </div>
+</div>
+
+<script>
+var STORAGE_KEY='ts_build_search';
+
+function getChecked(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{};}catch(e){return{};}}
+function save(c){localStorage.setItem(STORAGE_KEY,JSON.stringify(c));}
+
+function toggle(el){
+    var id=el.getAttribute('data-id');
+    var checked=getChecked();
+    if(checked[id]){delete checked[id];el.classList.remove('done');}
+    else{checked[id]=true;el.classList.add('done');}
+    save(checked);
+    updateProgress();
+}
+
+function togglePhase(id,el){
+    var sec=document.getElementById(id);
+    if(sec.classList.contains('show')){sec.classList.remove('show');el.classList.remove('open');}
+    else{sec.classList.add('show');el.classList.add('open');}
+}
+
+function updateProgress(){
+    var items=document.querySelectorAll('.item');
+    var done=document.querySelectorAll('.item.done');
+    var total=items.length;
+    var count=done.length;
+    var pct=total?Math.round(count/total*100):0;
+    document.getElementById('barFill').style.width=pct+'%';
+    document.getElementById('pct').textContent=pct+'%';
+    document.getElementById('count').textContent=count+'/'+total;
+}
+
+function resetAll(){
+    if(!confirm('Reset all progress?'))return;
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('.item').forEach(function(el){el.classList.remove('done');});
+    updateProgress();
+}
+
+// Load
+var checked=getChecked();
+document.querySelectorAll('.item').forEach(function(el){
+    if(checked[el.getAttribute('data-id')])el.classList.add('done');
+});
+updateProgress();
+</script>
+</body>
+</html>
