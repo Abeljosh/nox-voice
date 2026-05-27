@@ -128,7 +128,7 @@ class ActivityTracker:
         filename = f"screen_{timestamp}.png"
         filepath = SCREENSHOTS_DIR / filename
 
-        os.system(f"screencapture -x {filepath} 2>/dev/null")
+        subprocess.run(["screencapture", "-x", str(filepath)], timeout=10)
 
         if filepath.exists():
             # Store in database

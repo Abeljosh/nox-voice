@@ -3,8 +3,8 @@ import http.server
 import socketserver
 import os
 
-PORT = 8888
-DIR = os.path.dirname(os.path.abspath(__file__))
+PORT = 9999
+DIR = "/Users/aj/nox-voice/web"
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -14,6 +14,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Access-Control-Allow-Origin', '*')
         super().end_headers()
 
+socketserver.TCPServer.allow_reuse_address = True
 with socketserver.TCPServer(("", PORT), Handler) as httpd:
     print(f"Nox web: http://localhost:{PORT}")
     httpd.serve_forever()

@@ -10,11 +10,31 @@ import time
 import subprocess
 import psutil
 import requests
+import shlex
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
 app = Flask(__name__, static_folder='web')
 CORS(app)
+
+# ── Security: allowed model list ──
+ALLOWED_MODELS = {'qwen2.5:3b', 'qwen2.5:3b-64k', 'llama3.2:latest', 'dolphin-phi', 'dolphin-llama3:8b',
+                  'dolphin-mistral:7b', 'gemma3:4b', 'nox:latest', 'wizard-vicuna-uncensored:13b',
+                  'nox-secure-llama3.2', 'nox-secure-dolphin', 'nox-secure-qwen'}
+
+def sanitize_input(text, max_len=1000):
+    """Strip shell metacharacters and limit length."""
+    if not text:
+        return ''
+    text = text[:max_len]
+    # Remove shell metacharacters
+    text = re.sub(r'[;&|`$\\]', '', text)
+    return text
+
+def safe_model(model_name):
+    """Validate model name against allowlist."""
+    return model_name if model_name in ALLOWED_MODELS else 'qwen2.5:3b'
 
 # ── Data directories ──
 DATA_DIR = Path.home() / '.nox'
@@ -41,6 +61,18 @@ def save_json(f, data):
 def index():
     return send_from_directory('web', 'index.html')
 
+@app.route('/mobile.html')
+def mobile():
+    return send_from_directory('web', 'mobile.html')
+
+@app.route('/checklist-free-ai.html')
+def checklist_free_ai():
+    return send_from_directory('web', 'checklist-free-ai.html')
+
+@app.route('/checklist-status.html')
+def checklist_status():
+    return send_from_directory('web', 'checklist-status.html')
+
 @app.route('/soul')
 def soul():
     return send_from_directory('web', 'soul.html')
@@ -58,7 +90,7 @@ def checklist_build():
     return send_from_directory('web', 'checklist-build-search.html')
 
 @app.route('/checklist/free-ai')
-def checklist_free_ai():
+def checklist_free_ai_alt():
     return send_from_directory('web', 'checklist-free-ai.html')
 
 # ── System ──
@@ -244,31 +276,42 @@ def history():
 @app.route('/api/settings', methods=['GET', 'POST'])
 def settings():
     default = {
-        'model': 'qwen2.5:3b',
+        'model': 'dolphin-phi',
         'voice_enabled': False,
         'theme': 'dark',
         'animations': True
     }
+    ALLOWED_SETTINGS_KEYS = {'model', 'voice_enabled', 'theme', 'animations'}
     if request.method == 'POST':
         data = request.json
+        # Only allow known settings keys
+        filtered = {k: v for k, v in data.items() if k in ALLOWED_SETTINGS_KEYS}
+        if 'model' in filtered:
+            filtered['model'] = safe_model(filtered['model'])
         current = load_json(SETTINGS_FILE, default)
-        current.update(data)
+        current.update(filtered)
         save_json(SETTINGS_FILE, current)
         return jsonify(current)
     return jsonify(load_json(SETTINGS_FILE, default))
 
-# ── Shell Commands ──
+# ── Shell Commands (FIXED: no shell=True, uses shlex.split) ──
 @app.route('/api/shell', methods=['POST'])
 def shell():
     cmd = request.json.get('command', '')
     SAFE = ['ls', 'pwd', 'whoami', 'date', 'uptime', 'df', 'du', 'ps',
-            'ifconfig', 'ping', 'traceroute', 'nslookup', 'curl', 'git',
+            'ping', 'traceroute', 'nslookup',
             'python3', 'node', 'npm', 'cat', 'head', 'tail', 'wc', 'grep']
-    base = cmd.split()[0] if cmd.split() else ''
+    if not cmd:
+        return jsonify({'error': 'No command provided'})
+    # Use shlex to safely parse — prevents injection via ; && |
+    parts = shlex.split(cmd)
+    if not parts:
+        return jsonify({'error': 'Empty command'})
+    base = parts[0]
     if base not in SAFE:
         return jsonify({'error': f'Command {base} not allowed'})
     try:
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=10)
+        result = subprocess.run(parts, capture_output=True, text=True, timeout=10)
         return jsonify({'stdout': result.stdout, 'stderr': result.stderr})
     except Exception as e:
         return jsonify({'error': str(e)})
@@ -297,10 +340,18 @@ def volume():
         return jsonify({'volume': int(result.stdout.strip())})
     return jsonify({'ok': True})
 
-# ── Open App ──
+# ── Open App (FIXED: whitelist app names) ──
+ALLOWED_APPS = {'Safari', 'Firefox', 'Chrome', 'VS Code', 'Terminal', 'Finder',
+                'Spotify', 'Discord', 'Telegram', 'TextEdit', 'Calculator',
+                'Activity Monitor', 'System Settings', 'CrossOver'}
+
 @app.route('/api/open', methods=['POST'])
 def open_app():
     app_name = request.json.get('app', '')
+    # Sanitize: only allow alphanumeric, spaces, hyphens
+    app_name = re.sub(r'[^a-zA-Z0-9\s\-]', '', app_name).strip()
+    if app_name not in ALLOWED_APPS:
+        return jsonify({'error': f'App not allowed: {app_name}'})
     try:
         subprocess.Popen(["open", "-a", app_name])
         return jsonify({'ok': True})
@@ -357,13 +408,17 @@ def youtube_download():
     format_type = request.json.get('format', 'audio')  # audio or video
     if not url:
         return jsonify({'error': 'No URL provided'})
+    # Validate URL — prevent command injection
+    if not re.match(r'^https?://(www\.)?(youtube\.com|youtu\.be)/', url):
+        return jsonify({'error': 'Invalid YouTube URL'})
     try:
         output_dir = os.path.expanduser('~/Downloads')
+        template = os.path.join(output_dir, '%(title)s.%(ext)s')
         if format_type == 'audio':
-            cmd = f'yt-dlp -x --audio-format mp3 -o "{output_dir}/%(title)s.%(ext)s" "{url}"'
+            cmd = ['yt-dlp', '-x', '--audio-format', 'mp3', '-o', template, url]
         else:
-            cmd = f'yt-dlp -f "bestvideo[height<=1080]+bestaudio/best[height<=1080]" -o "{output_dir}/%(title)s.%(ext)s" "{url}"'
-        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=300)
+            cmd = ['yt-dlp', '-f', 'bestvideo[height<=1080]+bestaudio/best[height<=1080]', '-o', template, url]
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
         return jsonify({'stdout': result.stdout, 'stderr': result.stderr})
     except Exception as e:
         return jsonify({'error': str(e)})
@@ -374,8 +429,11 @@ def youtube_info():
     url = request.args.get('url', '')
     if not url:
         return jsonify({'error': 'No URL provided'})
+    # Validate URL format — prevent command injection
+    if not re.match(r'^https?://(www\.)?(youtube\.com|youtu\.be)/', url):
+        return jsonify({'error': 'Invalid YouTube URL'})
     try:
-        result = subprocess.run(f'yt-dlp --dump-json "{url}"', shell=True, capture_output=True, text=True, timeout=30)
+        result = subprocess.run(['yt-dlp', '--dump-json', url], capture_output=True, text=True, timeout=30)
         if result.returncode == 0:
             import json
             data = json.loads(result.stdout)
@@ -411,14 +469,15 @@ def text_to_speech():
         return jsonify({'error': 'No text provided'})
     try:
         if engine == 'coqui':
-            # Use Coqui TTS
+            # Use Coqui TTS — FIXED: use json.dumps for safe escaping
             import tempfile
             output = tempfile.mktemp(suffix='.wav')
+            safe_text = json.dumps(text)  # Proper JSON escaping prevents injection
             result = subprocess.run(
                 ['python3', '-c', f'''
 from TTS.api import TTS
 tts = TTS(model_name="tts_models/en/ljspeech/tacotron2-DDC", progress_bar=False)
-tts.tts_to_file(text="{text.replace(chr(34), chr(92)+chr(34))}", file_path="{output}")
+tts.tts_to_file(text={safe_text}, file_path={json.dumps(output)})
 '''],
                 capture_output=True, text=True, timeout=60
             )
@@ -428,6 +487,27 @@ tts.tts_to_file(text="{text.replace(chr(34), chr(92)+chr(34))}", file_path="{out
         return jsonify({'engine': 'pyttsx3', 'text': text})
     except Exception as e:
         return jsonify({'error': str(e)})
+
+# ── Health Check ──
+@app.route('/health')
+def health():
+    return jsonify({'status': 'ok', 'service': 'nox-api', 'time': datetime.now().isoformat()})
+
+# ── API Status ──
+@app.route('/api/status')
+def api_status():
+    try:
+        ollama_ok = requests.get('http://127.0.0.1:11434/api/tags', timeout=2).status_code == 200
+    except:
+        ollama_ok = False
+    return jsonify({
+        'service': 'nox-api',
+        'version': '3.0',
+        'status': 'running',
+        'ollama': ollama_ok,
+        'uptime': time.time() - psutil.boot_time(),
+        'time': datetime.now().isoformat()
+    })
 
 # ── Weather ──
 @app.route('/api/weather')

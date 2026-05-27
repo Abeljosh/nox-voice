@@ -1,7 +1,7 @@
 """
 Nox v3 - FASTEST voice assistant
 Uses MLX (Apple Silicon optimized) for blazing fast AI
-Streaming TTS + streaming AI = near-instant responses
+Falls back to Ollama when MLX unavailable
 """
 
 import sys
@@ -18,6 +18,7 @@ import numpy as np
 import sounddevice as sd
 from faster_whisper import WhisperModel
 import pyttsx3
+import urllib.request
 
 # ── Config ──────────────────────────────────────────────────────────────────
 SAMPLE_RATE = 16000
@@ -54,13 +55,13 @@ def speak(text):
         tts_engine.runAndWait()
     is_speaking = False
 
-# ── MLX Model (Apple Silicon optimized) ────────────────────────────────────
-print("Loading MLX model...")
-from mlx_lm import load, generate
-MODEL_ID = "mlx-community/Qwen2.5-3B-Instruct-4bit"
-mlx_model, tokenizer = load(MODEL_ID)
-USE_MLX = True
-print(f"MLX loaded: {MODEL_ID}")
+# ── AI Model (MLX preferred, Ollama fallback) ──────────────────────────────
+USE_MLX = False
+OLLAMA_URL = "http://localhost:11434/api/chat"
+OLLAMA_MODEL = "dolphin-phi"
+
+# MLX not available on this system (no Apple MLX) - use Ollama directly
+print(f"Using Ollama model: {OLLAMA_MODEL}")
 
 # ── Whisper (tiny = fastest) ───────────────────────────────────────────────
 print(f"Loading Whisper ({WHISPER_MODEL})...")
@@ -114,9 +115,22 @@ def ask_ai(prompt):
     messages.append({"role": "user", "content": prompt})
 
     try:
-        prompt_text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        response = generate(mlx_model, tokenizer, prompt=prompt_text, max_tokens=80, verbose=False)
-        return response.strip()[:MAX_RESPONSE_LENGTH]
+        if USE_MLX:
+            prompt_text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+            response = generate(mlx_model, tokenizer, prompt=prompt_text, max_tokens=80, verbose=False)
+            return response.strip()[:MAX_RESPONSE_LENGTH]
+        else:
+            # Ollama fallback
+            payload = json.dumps({
+                "model": OLLAMA_MODEL,
+                "messages": messages,
+                "stream": False,
+                "options": {"num_predict": 80}
+            }).encode()
+            req = urllib.request.Request(OLLAMA_URL, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=15) as res:
+                data = json.loads(res.read())
+            return data["message"]["content"].strip()[:MAX_RESPONSE_LENGTH]
     except Exception as e:
         return f"Error: {str(e)[:50]}"
 
@@ -160,12 +174,18 @@ def process(text):
         return "Down."
     if "open" in text:
         app = text.replace("open", "").strip()
-        if app:
+        ALLOWED_APPS = ['safari', 'chrome', 'firefox', 'terminal', 'finder', 'music',
+                        'spotify', 'vs code', 'visual studio code', 'notes', 'calculator',
+                        'messages', 'facetime', 'calendar', 'mail', 'whatsapp',
+                        'telegram', 'discord', 'zoom', 'vlc', 'preview', 'system settings']
+        if app and app.lower() in ALLOWED_APPS:
             try:
                 subprocess.Popen(["open", "-a", app])
                 return f"Opening {app}."
             except:
                 return f"Can't find {app}."
+        else:
+            return f"Not allowed to open {app}."
     if "quit" in text or "exit" in text or "stop" in text:
         return "__QUIT__"
     if "sleep" in text:

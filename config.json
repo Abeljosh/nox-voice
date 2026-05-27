@@ -1,16 +1,16 @@
 {
   "wake_word": "nox",
   "models": {
-    "fast": "qwen2.5:3b",
-    "balanced": "qwen2.5:7b",
-    "smart": "qwen2.5:14b",
-    "reasoning": "deepseek-r1:14b",
-    "coding": "mistral",
-    "creative": "llama3.2",
-    "google": "gemma3:4b",
-    "uncensored": "dolphin3"
+    "fast": "dolphin-phi",
+    "balanced": "dolphin-llama3",
+    "smart": "dolphin-llama3:8b",
+    "reasoning": "deepseek-coder-v2:16b",
+    "coding": "codellama:13b",
+    "creative": "dolphin-llama3",
+    "uncensored": "dolphin-llama3",
+    "default": "dolphin-phi"
   },
-  "default_model": "qwen2.5:3b",
+  "default_model": "dolphin-phi",
   "ollama_url": "http://localhost:11434/api/chat",
   "whisper_model": "base",
   "tts": {

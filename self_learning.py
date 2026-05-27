@@ -280,16 +280,28 @@ class SelfLearningEngine:
     def auto_fix_disk(self):
         """Auto-fix disk space issues"""
         # Clean caches
-        os.system("rm -rf ~/Library/Caches/com.apple.Safari/* 2>/dev/null")
-        os.system("rm -rf ~/Library/Caches/com.google.Chrome/* 2>/dev/null")
-        os.system("rm -rf /tmp/* 2>/dev/null")
+        cache_dirs = [
+            os.path.expanduser("~/Library/Caches/com.apple.Safari/"),
+            os.path.expanduser("~/Library/Caches/com.google.Chrome/"),
+            "/tmp/"
+        ]
+        for d in cache_dirs:
+            try:
+                for f in os.listdir(d):
+                    path = os.path.join(d, f)
+                    if os.path.isfile(path):
+                        os.remove(path)
+            except (PermissionError, FileNotFoundError):
+                pass
         self.log_learning("Auto-cleaned disk caches")
 
     def auto_fix_memory(self):
         """Auto-fix memory issues"""
-        # Kill memory-heavy processes
-        os.system("purge 2>/dev/null")
-        self.log_learning("Auto-purged memory")
+        try:
+            subprocess.run(["purge"], capture_output=True, timeout=30)
+            self.log_learning("Auto-purged memory")
+        except Exception as e:
+            self.log_learning(f"Purge failed: {e}")
 
     def log_learning(self, message):
         """Log learning events"""

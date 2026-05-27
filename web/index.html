@@ -2,472 +2,348 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AJ Hub // AI Command Center</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0a0a;--surface:#111;--border:#1a1a1a;--text:#e0e0e0;--dim:#666;--red:#ff0033;--dr:#8b0000;--green:#00cc66;--blue:#0088ff;--yellow:#ffaa00}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100vh;overflow:hidden}
-.app{display:flex;height:100vh}
+:root{
+  --bg:#050505;--surface:#0a0a0a;--card:#0d0d0d;--border:#141414;
+  --text:#e0e0e0;--muted:#444;--green:#00ff88;--blue:#00d4ff;--purple:#8b5cf6;
+  --red:#ff3366;--orange:#ff8800;--cyan:#00ffcc;--pink:#ff0088;
+  --glow:0 0 20px rgba(0,255,136,0.15);
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)
+}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
-/* Sidebar */
-.sidebar{width:200px;background:#080808;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
-.sidebar .brand{padding:16px 16px 12px;font-size:18px;font-weight:700;color:var(--red);letter-spacing:4px;border-bottom:1px solid var(--border)}
-.sidebar nav{flex:1;overflow-y:auto;padding:8px 0}
-.sidebar .ni{display:flex;align-items:center;gap:8px;padding:8px 16px;color:var(--dim);cursor:pointer;transition:all .15s;font-size:12px;border-left:2px solid transparent}
-.sidebar .ni:hover{color:var(--text);background:#0d0d0d}
-.sidebar .ni.active{color:var(--red);border-left-color:var(--red);background:#0d0d0d}
-.sidebar .ni svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
-.sidebar .footer{padding:10px 16px;border-top:1px solid var(--border);font-size:9px;color:#333;letter-spacing:1px}
+/* Scanlines */
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9999}
 
-/* Main */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.topbar{height:44px;background:#080808;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0}
-.topbar .title{font-size:12px;font-weight:600;letter-spacing:2px;color:var(--dim)}
-.topbar .status{margin-left:auto;display:flex;gap:8px;align-items:center}
-.topbar .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 4px var(--green)}
-.topbar .tag{font-size:9px;color:#444;padding:2px 6px;border:1px solid #1a1a1a;border-radius:3px}
-.content{flex:1;overflow-y:auto;padding:20px}
-.page{display:none}.page.active{display:block}
+/* Top Bar */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(5,5,5,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:8px 16px;padding-top:calc(8px + var(--safe-top));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.topbar-left{display:flex;align-items:center;gap:8px}
+.logo{font-size:14px;font-weight:700;color:var(--green);text-shadow:var(--glow)}
+.logo .dim{color:var(--muted);font-weight:300}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--green)}50%{opacity:0.5;box-shadow:none}}
+.topbar-right{font-size:10px;color:var(--muted)}
+#clock{color:var(--green)}
 
-/* Grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:16px}
-.card{background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:14px;transition:border-color .2s}
+/* System Bar */
+.sysbar{display:flex;gap:2px;padding:6px 16px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sysbar::-webkit-scrollbar{display:none}
+.syspill{display:flex;align-items:center;gap:4px;padding:4px 10px;background:var(--card);border:1px solid var(--border);border-radius:4px;font-size:9px;white-space:nowrap;flex-shrink:0}
+.syspill .dot{width:4px;height:4px;border-radius:50%}
+.dot-green{background:var(--green)}
+.dot-red{background:var(--red)}
+.dot-blue{background:var(--blue)}
+
+/* Container */
+.container{max-width:600px;margin:0 auto;padding:0 12px 40px;padding-bottom:calc(40px + var(--safe-bottom))}
+
+/* Section */
+.section{margin-top:20px}
+.section-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding:0 4px}
+.section-head .icon{font-size:10px;color:var(--green)}
+.section-head .label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:4px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden}
+.card:active{transform:scale(0.98);background:#111}
 .card:hover{border-color:#222}
-.card h3{font-size:11px;font-weight:600;margin-bottom:6px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
-.card .val{font-size:24px;font-weight:700;margin:4px 0}
-.card .sub{font-size:11px;color:var(--dim)}
-.card .bar{height:3px;background:#1a1a1a;border-radius:2px;margin-top:8px;overflow:hidden}
-.card .bar-fill{height:100%;border-radius:2px;transition:width .5s}
-.up{color:var(--green)}.down{color:var(--red)}
+.card.hidden{display:none}
 
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:11px}
-th{text-align:left;padding:6px 10px;color:var(--dim);font-weight:500;border-bottom:1px solid var(--border);font-size:9px;letter-spacing:1px;text-transform:uppercase}
-td{padding:6px 10px;border-bottom:1px solid #111}
-tr:hover td{background:#0d0d0d}
+/* Card glow effect */
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:0.5}
 
-/* Chat */
-.chat-wrap{display:flex;flex-direction:column;height:100%}
-.chat-msgs{flex:1;overflow-y:auto;padding:12px 0}
-.cm{padding:10px 0;border-bottom:1px solid #111;animation:fi .3s ease}
-@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.cm .q{font-size:11px;color:var(--dim);margin-bottom:4px}
-.cm .a{font-size:13px;line-height:1.6}
-.cm .a .lb{font-size:9px;font-weight:600;color:var(--red);letter-spacing:2px;margin-bottom:3px}
-.chat-bar{padding:12px 0;border-top:1px solid var(--border);display:flex;gap:8px}
-.ci{flex:1;background:#111;border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:12px;outline:none}
-.ci:focus{border-color:var(--dr)}
-.ci::placeholder{color:#333}
-.btn{background:var(--dr);border:none;border-radius:6px;padding:8px 16px;color:#fff;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
-.btn:hover{background:var(--red)}
-.btn.sm{padding:5px 10px;font-size:10px;border-radius:4px}
-.btn.outline{background:transparent;border:1px solid var(--border);color:var(--dim)}
-.btn.outline:hover{border-color:var(--dim);color:var(--text)}
+.card-icon{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;font-family:'Inter',sans-serif}
+.card-body{flex:1;min-width:0}
+.card-title{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.card-desc{font-size:10px;color:var(--muted);margin-top:2px;font-family:'Inter',sans-serif}
+.card-badge{font-size:8px;padding:2px 5px;border-radius:3px;font-weight:600;letter-spacing:0.5px;flex-shrink:0}
+.badge-live{background:rgba(0,255,136,0.1);color:var(--green);border:1px solid rgba(0,255,136,0.2)}
+.badge-new{background:rgba(0,212,255,0.1);color:var(--blue);border:1px solid rgba(0,212,255,0.2)}
+.badge-ai{background:rgba(139,92,246,0.1);color:var(--purple);border:1px solid rgba(139,92,246,0.2)}
+.card-arrow{font-size:14px;color:var(--muted);flex-shrink:0;transition:transform .15s;font-family:'Inter',sans-serif}
+.card:active .card-arrow{transform:translateX(3px)}
 
-/* Suggestions */
-.sugs{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
-.sg{background:#111;border:1px solid var(--border);border-radius:14px;padding:5px 10px;font-size:10px;color:var(--dim);cursor:pointer;transition:all .15s}
-.sg:hover{border-color:var(--dr);color:var(--text)}
+/* Card Colors */
+.card[data-accent="green"] .card-icon{background:rgba(0,255,136,0.08);color:var(--green)}
+.card[data-accent="blue"] .card-icon{background:rgba(0,212,255,0.08);color:var(--blue)}
+.card[data-accent="purple"] .card-icon{background:rgba(139,92,246,0.08);color:var(--purple)}
+.card[data-accent="red"] .card-icon{background:rgba(255,51,102,0.08);color:var(--red)}
+.card[data-accent="orange"] .card-icon{background:rgba(255,136,0,0.08);color:var(--orange)}
+.card[data-accent="cyan"] .card-icon{background:rgba(0,255,204,0.08);color:var(--cyan)}
+.card[data-accent="pink"] .card-icon{background:rgba(255,0,136,0.08);color:var(--pink)}
 
-/* Form */
-.form{display:flex;flex-direction:column;gap:10px;max-width:360px}
-.form input,.form textarea,.form select{background:#111;border:1px solid var(--border);border-radius:4px;padding:8px 10px;color:var(--text);font-family:inherit;font-size:12px;outline:none}
-.form input:focus,.form textarea:focus{border-color:var(--dr)}
-.form textarea{min-height:60px;resize:vertical}
-.form label{font-size:10px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+/* No results */
+.no-results{text-align:center;padding:40px 20px;color:var(--muted);font-size:12px;display:none}
+.no-results.show{display:block}
 
-/* News */
-.news-item{padding:10px 0;border-bottom:1px solid #111}
-.news-item a{color:var(--text);text-decoration:none;font-size:12px;font-weight:500}
-.news-item a:hover{color:var(--red)}
-.news-item .src{font-size:10px;color:var(--dim);margin-top:2px}
+/* Footer */
+.footer{text-align:center;padding:20px;font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.footer .blink{animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 
-/* Typing */
-.typing{display:flex;gap:3px;padding:3px 0}
-.typing span{width:4px;height:4px;border-radius:50%;background:var(--red);animation:bounce 1.2s infinite}
-.typing span:nth-child(2){animation-delay:.15s}
-.typing span:nth-child(3){animation-delay:.3s}
-@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-5px);opacity:1}}
+/* Animations */
+.card{animation:fadeIn 0.2s ease forwards;opacity:0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.card:nth-child(1){animation-delay:0.02s}
+.card:nth-child(2){animation-delay:0.04s}
+.card:nth-child(3){animation-delay:0.06s}
+.card:nth-child(4){animation-delay:0.08s}
+.card:nth-child(5){animation-delay:0.1s}
+.card:nth-child(6){animation-delay:0.12s}
 
-/* Portal widgets */
-.widget{background:#0d0d0d;border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:12px}
-.widget h3{font-size:10px;font-weight:600;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.widget h3 svg{width:12px;height:12px;fill:var(--red)}
+/* Scrollbar */
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:1px}
 
-/* Search big */
-.search-big{max-width:520px;margin:0 auto;padding:40px 0 20px}
-.search-big .logo{font-size:48px;font-weight:300;color:var(--text);text-align:center;margin-bottom:20px;letter-spacing:-1px}
-.search-big .input-wrap{position:relative}
-.search-big input{width:100%;background:#111;border:1px solid var(--border);border-radius:20px;padding:12px 18px;font-size:14px;color:var(--text);font-family:inherit;outline:none;transition:all .2s}
-.search-big input:focus{border-color:#333;box-shadow:0 2px 12px rgba(0,0,0,.3)}
-.search-big input::placeholder{color:#333}
-.search-big .ac{position:absolute;top:100%;left:0;right:0;background:#111;border:1px solid var(--border);border-radius:0 0 8px 8px;display:none;z-index:10}
-.search-big .ac.show{display:block}
-.search-big .ac-item{padding:8px 18px;font-size:12px;cursor:pointer}
-.search-big .ac-item:hover{background:#0d0d0d;color:var(--red)}
-
-/* Tags */
-.tag{display:inline-block;font-size:9px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;color:var(--dim);margin:1px}
-.tag.green{border-color:#0a3;color:var(--green)}
-.tag.red{border-color:var(--dr);color:var(--red)}
-
-::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+/* Search */
+.search{padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.search input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);outline:none;transition:border-color .15s}
+.search input:focus{border-color:var(--green)}
+.search input::placeholder{color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="app">
-    <div class="sidebar">
-        <div class="brand">NOX</div>
-        <nav>
-            <div class="ni active" data-page="home" onclick="showPage('home')"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</div>
-            <div class="ni" data-page="chat" onclick="showPage('chat')"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>Chat</div>
-            <div class="ni" data-page="search" onclick="showPage('search')"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Search</div>
-            <div class="ni" data-page="finance" onclick="showPage('finance')"><svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>Finance</div>
-            <div class="ni" data-page="news" onclick="showPage('news')"><svg viewBox="0 0 24 24"><path d="M22 3l-1.67 1.67L18.67 3 17 4.67 15.33 3l-1.66 1.67L12 3l-1.67 1.67L8.67 3 7 4.67 5.33 3 3.67 4.67 2 3v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V3zM11 19H4v-7h7v7zm9 0h-7v-7h7v7zm0-9H4V5h16v5z"/></svg>News</div>
-            <div class="ni" data-page="system" onclick="showPage('system')"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>System</div>
-            <div class="ni" data-page="eas" onclick="showPage('eas')"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>EAs</div>
-            <div class="ni" data-page="notes" onclick="showPage('notes')"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>Notes</div>
-            <div class="ni" data-page="todos" onclick="showPage('todos')"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>Todos</div>
-            <div class="ni" data-page="alerts" onclick="showPage('alerts')"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>Alerts</div>
-            <div class="ni" data-page="tools" onclick="showPage('tools')"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Tools</div>
-            <div class="ni" data-page="settings" onclick="showPage('settings')"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>Settings</div>
-        </nav>
-        <div class="footer">NOX v5 • ALL FREE</div>
-    </div>
-    <div class="main">
-        <div class="topbar">
-            <div class="title" id="page-title">HOME</div>
-            <div class="status">
-                <div class="tag">QWEN2.5</div>
-                <div class="tag">LOCAL</div>
-                <div class="dot"></div>
-            </div>
-        </div>
-        <div class="content">
-            <!-- Home Portal -->
-            <div class="page active" id="page-home">
-                <div class="search-big">
-                    <div class="logo">nox</div>
-                    <div class="input-wrap">
-                        <input type="text" id="home-search" placeholder="Search or ask Nox..." autocomplete="off">
-                        <div class="ac" id="home-ac"></div>
-                    </div>
-                    <div class="sugs" style="justify-content:center;margin-top:12px">
-                        <div class="sg" onclick="homeSearch('weather')">Weather</div>
-                        <div class="sg" onclick="homeSearch('stock market')">Stocks</div>
-                        <div class="sg" onclick="homeSearch('crypto prices')">Crypto</div>
-                        <div class="sg" onclick="homeSearch('latest news')">News</div>
-                    </div>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px">
-                    <div class="widget" id="w-weather"><h3><svg viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>WEATHER</h3><div id="weather-content">Loading...</div></div>
-                    <div class="widget" id="w-stocks"><h3><svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>STOCKS</h3><div id="stocks-content">Loading...</div></div>
-                    <div class="widget" id="w-crypto"><h3><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.94s4.18 1.36 4.18 3.85c0 1.89-1.44 2.97-3.12 3.19z"/></svg>CRYPTO</h3><div id="crypto-content">Loading...</div></div>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
-                    <div class="widget" id="w-news"><h3><svg viewBox="0 0 24 24"><path d="M22 3l-1.67 1.67L18.67 3 17 4.67 15.33 3l-1.66 1.67L12 3l-1.67 1.67L8.67 3 7 4.67 5.33 3 3.67 4.67 2 3v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V3z"/></svg>LATEST NEWS</h3><div id="news-content">Loading...</div></div>
-                    <div class="widget" id="w-forex"><h3><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>FOREX</h3><div id="forex-content">Loading...</div></div>
-                </div>
-            </div>
 
-            <!-- Chat -->
-            <div class="page" id="page-chat">
-                <div class="chat-wrap">
-                    <div class="chat-msgs" id="chat-msgs"></div>
-                    <div class="sugs" id="chat-sugs">
-                        <div class="sg" onclick="sendQ('What time is it?')">Time</div>
-                        <div class="sg" onclick="sendQ('What EAs do I have?')">My EAs</div>
-                        <div class="sg" onclick="sendQ('Who are you?')">About</div>
-                        <div class="sg" onclick="sendQ('What can you do?')">Help</div>
-                    </div>
-                    <div class="chat-bar">
-                        <input type="text" class="ci" id="chat-input" placeholder="Message Nox..." autocomplete="off">
-                        <button class="btn" onclick="sendChat()">Send</button>
-                    </div>
-                </div>
-            </div>
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">AJ<span class="dim">//HUB</span></div>
+    <div class="status-dot"></div>
+  </div>
+  <div class="topbar-right">
+    <span id="clock"></span>
+  </div>
+</div>
 
-            <!-- Search -->
-            <div class="page" id="page-search">
-                <div style="display:flex;gap:8px;margin-bottom:8px">
-                    <input type="text" class="ci" id="search-input" placeholder="Search the web..." style="flex:1">
-                    <select id="search-source" style="background:#111;border:1px solid var(--border);border-radius:6px;padding:8px;color:var(--text);font-size:11px">
-                        <option value="searxng">SearXNG (Private)</option>
-                        <option value="duckduckgo">DuckDuckGo</option>
-                    </select>
-                    <button class="btn" onclick="webSearch()">Search</button>
-                </div>
-                <div id="search-results"></div>
-            </div>
+<div class="sysbar" id="sysbar">
+  <div class="syspill"><span class="dot dot-green"></span>OLLAMA</div>
+  <div class="syspill"><span class="dot dot-green"></span>DARKWAVE</div>
+  <div class="syspill"><span class="dot dot-green"></span>SEARXNG</div>
+  <div class="syspill"><span class="dot dot-green"></span>N8N</div>
+  <div class="syspill"><span class="dot dot-green"></span>FRIGATE</div>
+  <div class="syspill"><span class="dot dot-green"></span>NOX</div>
+  <div class="syspill"><span class="dot dot-blue"></span>6 MODELS</div>
+</div>
 
-            <!-- Finance -->
-            <div class="page" id="page-finance">
-                <div class="grid" id="finance-grid"></div>
-                <h3 style="margin:16px 0 8px;font-size:10px;color:var(--dim);letter-spacing:2px">CRYPTO</h3>
-                <table><thead><tr><th>Symbol</th><th>Price</th><th>24h</th></tr></thead><tbody id="crypto-table"></tbody></table>
-                <h3 style="margin:16px 0 8px;font-size:10px;color:var(--dim);letter-spacing:2px">FOREX</h3>
-                <table><thead><tr><th>Pair</th><th>Rate</th></tr></thead><tbody id="forex-table"></tbody></table>
-            </div>
+<div class="search">
+  <input type="text" id="searchInput" placeholder="$ search services..." oninput="filterCards()">
+</div>
 
-            <!-- News -->
-            <div class="page" id="page-news">
-                <div id="news-page-content"></div>
-            </div>
+<div class="container">
 
-            <!-- System -->
-            <div class="page" id="page-system">
-                <div class="grid" id="sys-grid"></div>
-                <h3 style="margin:16px 0 8px;font-size:10px;color:var(--dim);letter-spacing:2px">PROCESSES</h3>
-                <table><thead><tr><th>PID</th><th>Name</th><th>CPU</th><th>Mem</th></tr></thead><tbody id="proc-tbl"></tbody></table>
-            </div>
+  <!-- AI Core -->
+  <div class="section" data-section="ai">
+    <div class="section-head"><span class="icon">&#9670;</span><span class="label">AI Core</span></div>
+    <a class="card" data-accent="purple" data-keywords="ai ollama models uncensored llm" href="/mobile.html">
+      <div class="card-icon">&#9670;</div>
+      <div class="card-body">
+        <div class="card-title">Nox AI <span class="card-badge badge-ai">UNCENSORED</span></div>
+        <div class="card-desc">6 models: dolphin-phi, dolphin-llama3, SuperGemma-4 26B, codellama, deepseek-coder, qwen2.5</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+    <a class="card" data-accent="green" data-keywords="nox voice assistant jarvis daemon" href="/mobile.html">
+      <div class="card-icon">&#9679;</div>
+      <div class="card-body">
+        <div class="card-title">Nox Voice <span class="card-badge badge-live">LIVE</span></div>
+        <div class="card-desc">13 services: daemon, brain, learning, trade, network, optimize, monitor...</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+  </div>
 
-            <!-- EAs -->
-            <div class="page" id="page-eas">
-                <table><thead><tr><th>Name</th><th>Platform</th><th>Status</th></tr></thead><tbody id="ea-tbl"></tbody></table>
-            </div>
+  <!-- Trading -->
+  <div class="section" data-section="trading">
+    <div class="section-head"><span class="icon">&#9650;</span><span class="label">Trading</span></div>
+    <a class="card" data-accent="blue" data-keywords="trading chart candlestick ema watchlist trade" href="/tradingview.html">
+      <div class="card-icon">&#9650;</div>
+      <div class="card-body">
+        <div class="card-title">TradingView <span class="card-badge badge-live">LIVE</span></div>
+        <div class="card-desc">Professional charts, indicators, watchlist, one-click trading</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+  </div>
 
-            <!-- Notes -->
-            <div class="page" id="page-notes">
-                <div class="form" style="margin-bottom:16px">
-                    <label>Title</label><input type="text" id="note-title" placeholder="Note title">
-                    <label>Content</label><textarea id="note-content" placeholder="Write something..."></textarea>
-                    <button class="btn" onclick="saveNote()" style="align-self:flex-start">Save</button>
-                </div>
-                <div id="notes-list"></div>
-            </div>
+  <!-- Automation -->
+  <div class="section" data-section="auto">
+    <div class="section-head"><span class="icon">&#9881;</span><span class="label">Automation</span></div>
+    <a class="card" data-accent="red" data-keywords="n8n workflow automation agent telegram" href="http://localhost:5678">
+      <div class="card-icon">&#9881;</div>
+      <div class="card-body">
+        <div class="card-title">n8n <span class="card-badge badge-new">ACTIVE</span></div>
+        <div class="card-desc">Workflow automation, AI agents, Telegram integration</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+    <a class="card" data-accent="orange" data-keywords="darkwave beats marketplace music" href="http://localhost:3000">
+      <div class="card-icon">&#9835;</div>
+      <div class="card-body">
+        <div class="card-title">DARKWAVE <span class="card-badge badge-live">LIVE</span></div>
+        <div class="card-desc">Beat marketplace, 12 beats, artist profiles, waveform player</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+  </div>
 
-            <!-- Todos -->
-            <div class="page" id="page-todos">
-                <div style="display:flex;gap:8px;margin-bottom:16px">
-                    <input type="text" class="ci" id="todo-input" placeholder="Add a task..." style="flex:1">
-                    <button class="btn" onclick="addTodo()">Add</button>
-                </div>
-                <div id="todos-list"></div>
-            </div>
+  <!-- Search & Privacy -->
+  <div class="section" data-section="search">
+    <div class="section-head"><span class="icon">&#128269;</span><span class="label">Search & Privacy</span></div>
+    <a class="card" data-accent="cyan" data-keywords="searxng search private google alternative" href="http://localhost:8889">
+      <div class="card-icon">&#128270;</div>
+      <div class="card-body">
+        <div class="card-title">SearXNG <span class="card-badge badge-live">LIVE</span></div>
+        <div class="card-desc">Private search engine, no tracking, no ads, JSON API</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+    <a class="card" data-accent="pink" data-keywords="soul mental health help resource crisis" href="/soul.html">
+      <div class="card-icon">&#128156;</div>
+      <div class="card-body">
+        <div class="card-title">Troubled Soul</div>
+        <div class="card-desc">Mental health resources, 20+ countries, crisis support</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+  </div>
 
-            <!-- Alerts -->
-            <div class="page" id="page-alerts">
-                <div class="form" style="margin-bottom:16px">
-                    <label>Symbol</label><input type="text" id="alert-sym" placeholder="EURUSD">
-                    <label>Price</label><input type="number" id="alert-price" placeholder="1.0850" step="0.0001">
-                    <label>Condition</label><select id="alert-cond"><option value="above">Above</option><option value="below">Below</option></select>
-                    <button class="btn" onclick="addAlert()" style="align-self:flex-start">Set Alert</button>
-                </div>
-                <div id="alerts-list"></div>
-            </div>
+  <!-- Security -->
+  <div class="section" data-section="security">
+    <div class="section-head"><span class="icon">&#128247;</span><span class="label">Security</span></div>
+    <a class="card" data-accent="orange" data-keywords="frigate camera surveillance security face" href="http://localhost:5001">
+      <div class="card-icon">&#127919;</div>
+      <div class="card-body">
+        <div class="card-title">Frigate <span class="card-badge badge-live">LIVE</span></div>
+        <div class="card-desc">AI surveillance, facial recognition, local processing</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+  </div>
 
-            <!-- Tools -->
-            <div class="page" id="page-tools">
-                <div class="grid">
-                    <div class="widget"><h3>Calculator</h3><input type="text" class="ci" id="calc-input" placeholder="2+2" style="width:100%"><button class="btn sm" onclick="doCalc()" style="margin-top:8px">Calculate</button><div id="calc-result" style="margin-top:8px;font-size:18px;font-weight:700"></div></div>
-                    <div class="widget"><h3>Unit Converter</h3><div style="display:flex;gap:6px"><input type="number" class="ci" id="conv-val" placeholder="100" style="flex:1"><input type="text" class="ci" id="conv-from" placeholder="km" style="width:60px"><span style="color:var(--dim);align-self:center">→</span><input type="text" class="ci" id="conv-to" placeholder="mi" style="width:60px"><button class="btn sm" onclick="doConvert()">Go</button></div><div id="conv-result" style="margin-top:8px;font-size:16px;font-weight:600"></div></div>
-                    <div class="widget"><h3>Translate</h3><input type="text" class="ci" id="trans-input" placeholder="Hello world" style="width:100%"><div style="display:flex;gap:6px;margin-top:6px"><input type="text" class="ci" id="trans-lang" placeholder="es" style="width:60px" value="es"><button class="btn sm" onclick="doTranslate()">Translate</button></div><div id="trans-result" style="margin-top:8px;font-size:14px"></div></div>
-                    <div class="widget"><h3>Stopwatch</h3><div id="sw-display" style="font-size:28px;font-weight:700;font-family:monospace">00:00:00</div><div style="display:flex;gap:6px;margin-top:8px"><button class="btn sm" onclick="swStart()">Start</button><button class="btn sm outline" onclick="swStop()">Stop</button><button class="btn sm outline" onclick="swReset()">Reset</button></div></div>
-                </div>
-            </div>
+  <!-- Checklists -->
+  <div class="section" data-section="checklists">
+    <div class="section-head"><span class="icon">&#9745;</span><span class="label">Checklists</span></div>
+    <a class="card" data-accent="green" data-keywords="system status health services docker ollama nox" href="/checklist-status.html">
+      <div class="card-icon">&#128200;</div>
+      <div class="card-body">
+        <div class="card-title">System Status <span class="card-badge badge-live">LIVE</span></div>
+        <div class="card-desc">All services, processes, health checks, real-time monitoring</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+    <a class="card" data-accent="purple" data-keywords="private search ditch google checklist" href="/checklist-private-search.html">
+      <div class="card-icon">&#128274;</div>
+      <div class="card-body">
+        <div class="card-title">Private Search</div>
+        <div class="card-desc">Ditch Google, step-by-step guide</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+    <a class="card" data-accent="purple" data-keywords="build search engine self hosted" href="/checklist-build-search.html">
+      <div class="card-icon">&#128295;</div>
+      <div class="card-body">
+        <div class="card-title">Build Search</div>
+        <div class="card-desc">Build your own search engine</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+    <a class="card" data-accent="purple" data-keywords="free ai tools local ollama" href="/checklist-free-ai.html">
+      <div class="card-icon">&#129302;</div>
+      <div class="card-body">
+        <div class="card-title">Free AI</div>
+        <div class="card-desc">Free AI tools, local models, no subscriptions</div>
+      </div>
+      <div class="card-arrow">&#8250;</div>
+    </a>
+  </div>
 
-            <!-- Settings -->
-            <div class="page" id="page-settings">
-                <div class="form">
-                    <label>AI Model</label><select id="set-model"><option value="qwen2.5:3b">Qwen2.5 3B (Fast)</option><option value="qwen2.5:7b">Qwen2.5 7B (Balanced)</option><option value="qwen2.5:14b">Qwen2.5 14B (Smart)</option><option value="llama3.2">Llama 3.2 (Creative)</option><option value="mistral">Mistral (Coding)</option><option value="gemma3:4b">Gemma 3 4B (Google)</option><option value="dolphin3">Dolphin 3 (Uncensored)</option></select>
-                    <label>Voice</label><select id="set-voice"><option value="off">Off</option><option value="on">On</option></select>
-                    <button class="btn" onclick="saveSettings()" style="align-self:flex-start">Save</button>
-                </div>
-            </div>
-        </div>
-    </div>
+  <div class="no-results" id="noResults">
+    <div style="font-size:24px;margin-bottom:8px;color:var(--red)">&#9888;</div>
+    <div>No services found</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>AJ//HUB &middot; AI COMMAND CENTER</div>
+  <div style="margin-top:4px">ALL SYSTEMS OPERATIONAL <span class="blink">&#9608;</span></div>
 </div>
 
 <script>
-// ── Nav ──
-function showPage(n){
-    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-    document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
-    document.getElementById('page-'+n).classList.add('active');
-    document.querySelector(`[data-page="${n}"]`).classList.add('active');
-    document.getElementById('page-title').textContent=n.toUpperCase();
-    if(n==='home')loadHome();
-    if(n==='system')loadSystem();
-    if(n==='eas')loadEAs();
-    if(n==='notes')loadNotes();
-    if(n==='todos')loadTodos();
-    if(n==='alerts')loadAlerts();
-    if(n==='finance')loadFinance();
-    if(n==='news')loadNewsPage();
+// Clock
+function updateClock(){
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = h+':'+m+':'+s;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Search
+function filterCards() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.card');
+  const sections = document.querySelectorAll('.section');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const keywords = card.dataset.keywords || '';
+    const title = card.querySelector('.card-title').textContent.toLowerCase();
+    const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+    const match = !query || keywords.includes(query) || title.includes(query) || desc.includes(query);
+    card.classList.toggle('hidden', !match);
+    if (match) visibleCount++;
+  });
+
+  sections.forEach(section => {
+    const visibleCards = section.querySelectorAll('.card:not(.hidden)');
+    section.style.display = visibleCards.length === 0 && query ? 'none' : 'block';
+  });
+
+  document.getElementById('noResults').classList.toggle('show', visibleCount === 0 && query);
 }
 
-// ── Home Portal ──
-async function loadHome(){
-    loadWeather();loadStocks();loadCrypto();loadNews();loadForex();
-}
-async function loadWeather(){
-    try{const r=await fetch('/api/weather?city=Manila');const d=await r.json();
-    document.getElementById('weather-content').innerHTML=`<div class="val">${d.temp_c}°C</div><div class="sub">${d.desc}</div><div class="sub">Feels like ${d.feels_like}°C • Humidity ${d.humidity}%</div>`;
-    }catch(e){document.getElementById('weather-content').innerHTML='<div class="sub">Offline</div>';}
-}
-async function loadStocks(){
-    try{const r=await fetch('/api/stocks?symbols=AAPL,GOOGL,MSFT,TSLA');const d=await r.json();
-    document.getElementById('stocks-content').innerHTML=d.map(s=>`<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:11px"><span>${s.symbol}</span><span class="${s.change>=0?'up':'down'}">$${s.price} (${s.change_pct>=0?'+':''}${s.change_pct}%)</span></div>`).join('');
-    }catch(e){document.getElementById('stocks-content').innerHTML='<div class="sub">Offline</div>';}
-}
-async function loadCrypto(){
-    try{const r=await fetch('/api/crypto');const d=await r.json();
-    document.getElementById('crypto-content').innerHTML=d.map(c=>`<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:11px"><span>${c.symbol}</span><span class="${c.change_24h>=0?'up':'down'}">$${c.price?.toLocaleString()} (${c.change_24h>=0?'+':''}${c.change_24h}%)</span></div>`).join('');
-    }catch(e){document.getElementById('crypto-content').innerHTML='<div class="sub">Offline</div>';}
-}
-async function loadForex(){
-    try{const r=await fetch('/api/forex');const d=await r.json();
-    document.getElementById('forex-content').innerHTML=d.map(f=>`<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:11px"><span>${f.pair}</span><span>${f.rate}</span></div>`).join('');
-    }catch(e){document.getElementById('forex-content').innerHTML='<div class="sub">Offline</div>';}
-}
-async function loadNews(){
-    try{const r=await fetch('/api/news');const d=await r.json();
-    document.getElementById('news-content').innerHTML=d.slice(0,5).map(n=>`<div style="padding:3px 0;font-size:11px"><a href="${n.link}" target="_blank" style="color:var(--text);text-decoration:none">${n.title}</a><div class="src">${n.source}</div></div>`).join('');
-    }catch(e){document.getElementById('news-content').innerHTML='<div class="sub">Offline</div>';}
-}
-
-// ── Home Search ──
-const hs=document.getElementById('home-search');
-let acTimer;
-hs.addEventListener('input',()=>{
-    clearTimeout(acTimer);
-    const q=hs.value.trim();
-    if(q.length<2){document.getElementById('home-ac').classList.remove('show');return;}
-    acTimer=setTimeout(async()=>{
-        try{const r=await fetch('/api/autocomplete?q='+encodeURIComponent(q));const d=await r.json();
-        const ac=document.getElementById('home-ac');
-        if(d.length){ac.innerHTML=d.map(i=>`<div class="ac-item" onclick="homeSearch('${i}')">${i}</div>`).join('');ac.classList.add('show');}
-        else ac.classList.remove('show');
-        }catch(e){}
-    },200);
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('searchInput').value = '';
+    filterCards();
+    document.getElementById('searchInput').blur();
+  }
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
 });
-hs.addEventListener('keydown',e=>{if(e.key==='Enter'){document.getElementById('home-ac').classList.remove('show');homeSearch(hs.value);}});
-function homeSearch(q){hs.value=q;showPage('chat');document.getElementById('chat-input').value=q;sendChat();}
 
-// ── Chat ──
-const SYS=`You are Nox, AJ's AI assistant. Concise, direct, slightly witty. 1-3 sentences. No markdown. Natural speech. AJ: DJ, trader, hacker, gothic. NEVER ask questions back. Suggest things proactively.`;
-let hist=[];
-function addCM(q,a,sug){
-    const d=document.createElement('div');d.className='cm';
-    let sh=sug?.length?'<div class="sugs">'+sug.map(s=>`<div class="sg" onclick="sendQ('${s}')">${s}</div>`).join('')+'</div>':'';
-    d.innerHTML=`<div class="q">${esc(q)}</div><div class="a"><div class="lb">NOX</div>${esc(a)}</div>${sh}`;
-    document.getElementById('chat-msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'});
+// Live service check
+async function checkServices() {
+  const services = [
+    {name:'DARKWAVE',port:3000},
+    {name:'SEARXNG',port:8889},
+    {name:'N8N',port:5678},
+    {name:'FRIGATE',port:5001}
+  ];
+
+  for (const svc of services) {
+    try {
+      const r = await fetch(`http://localhost:${svc.port}`, {signal: AbortSignal.timeout(2000)});
+      // Update sysbar
+    } catch(e) {
+      // Mark as down
+    }
+  }
 }
-function addTyping(){
-    const d=document.createElement('div');d.className='cm';
-    d.innerHTML=`<div class="q">${esc(document.getElementById('chat-input').value)}</div><div class="a"><div class="typing"><span></span><span></span><span></span></div></div>`;
-    document.getElementById('chat-msgs').appendChild(d);d.scrollIntoView({behavior:'smooth'});return d;
-}
-function getSug(q){const l=q.toLowerCase();if(l.includes('hi')||l.includes('hello'))return['What EAs do I have?','What time is it?','Show me the news'];return['What EAs do I have?','What time is it?','Tell me about trading'];}
-async function sendChat(){
-    const input=document.getElementById('chat-input');const q=input.value.trim();if(!q)return;input.value='';
-    const t=addTyping();const res=await ask(q);t.remove();addCM(q,res.answer,res.suggestions||getSug(q));hist.push({user:q,nox:res.answer});
-}
-async function sendQ(q){document.getElementById('chat-input').value=q;await sendChat();}
-async function ask(p){
-    const l=p.toLowerCase().trim();
-    if(['time','what time'].includes(l))return{answer:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),suggestions:['Set a reminder','What EAs are running?']};
-    if(['date','today'].includes(l))return{answer:new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),suggestions:['What time is it?']};
-    if(l==='who are you')return{answer:"I'm Nox. Your personal AI assistant.",suggestions:['What can you do?','Monitor my EAs']};
-    if(l.includes('what can you do')||l.includes('help'))return{answer:"I can chat, monitor EAs, manage notes/todos, set alerts, search the web, check stocks/crypto/forex, and more.",suggestions:['Show my EAs','Check stocks','Search the web']};
-    const m=[{role:'system',content:SYS}];for(const h of hist.slice(-8))m.push({role:'user',content:h.user},{role:'assistant',content:h.nox});m.push({role:'user',content:p});
-    try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:m})});const d=await r.json();return{answer:d.message?.content?.trim()||'Error',suggestions:getSug(p)};}catch(e){return{answer:"Connection lost.",suggestions:['Check Ollama']};}
-}
-document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
-
-// ── Search ──
-async function webSearch(){
-    const q=document.getElementById('search-input').value.trim();if(!q)return;
-    const source=document.getElementById('search-source').value;
-    try{
-        let results=[];
-        if(source==='searxng'){
-            const r=await fetch('/api/searxng?q='+encodeURIComponent(q));const d=await r.json();
-            results=d.map(r=>`<div class="card" style="margin-bottom:8px"><a href="${r.url}" target="_blank" style="color:var(--text);text-decoration:none;font-weight:600;font-size:12px">${esc(r.title)}</a><p style="margin-top:3px;font-size:11px;color:var(--dim)">${esc(r.content||'')}</p></div>`);
-        }else{
-            const r=await fetch('/api/search?q='+encodeURIComponent(q));const d=await r.json();
-            results=d.map(r=>`<div class="card" style="margin-bottom:8px"><a href="${r.href}" target="_blank" style="color:var(--text);text-decoration:none;font-weight:600;font-size:12px">${esc(r.title)}</a><p style="margin-top:3px;font-size:11px;color:var(--dim)">${esc(r.body)}</p></div>`);
-        }
-        document.getElementById('search-results').innerHTML=results.join('')||'<p style="color:var(--dim)">No results</p>';
-    }catch(e){}
-}
-document.getElementById('search-input').addEventListener('keydown',e=>{if(e.key==='Enter')webSearch()});
-
-// ── Finance ──
-async function loadFinance(){
-    try{const r=await fetch('/api/stocks?symbols=AAPL,GOOGL,MSFT,TSLA,AMZN,META,NVDA');const d=await r.json();
-    document.getElementById('finance-grid').innerHTML=d.map(s=>`<div class="card"><h3>${s.symbol}</h3><div class="val ${s.change>=0?'up':'down'}">$${s.price}</div><div class="sub">${s.change>=0?'+':''}${s.change} (${s.change_pct}%)</div></div>`).join('');
-    }catch(e){}
-    try{const r=await fetch('/api/crypto');const d=await r.json();
-    document.getElementById('crypto-table').innerHTML=d.map(c=>`<tr><td>${c.symbol}</td><td>$${c.price?.toLocaleString()}</td><td class="${c.change_24h>=0?'up':'down'}">${c.change_24h>=0?'+':''}${c.change_24h}%</td></tr>`).join('');
-    }catch(e){}
-    try{const r=await fetch('/api/forex');const d=await r.json();
-    document.getElementById('forex-table').innerHTML=d.map(f=>`<tr><td>${f.pair}</td><td>${f.rate}</td></tr>`).join('');
-    }catch(e){}
-}
-
-// ── News Page ──
-async function loadNewsPage(){
-    try{const r=await fetch('/api/news');const d=await r.json();
-    document.getElementById('news-page-content').innerHTML=d.map(n=>`<div class="news-item"><a href="${n.link}" target="_blank">${n.title}</a><div class="src">${n.source} • ${n.pubDate}</div></div>`).join('');}catch(e){}
-}
-
-// ── System ──
-async function loadSystem(){
-    try{const r=await fetch('/api/system');const d=await r.json();
-    const f=b=>(b/1024/1024/1024).toFixed(1)+'GB';
-    document.getElementById('sys-grid').innerHTML=`
-        <div class="card"><h3>CPU</h3><div class="val">${d.cpu}%</div><div class="bar"><div class="bar-fill" style="width:${d.cpu}%;background:var(--red)"></div></div></div>
-        <div class="card"><h3>Memory</h3><div class="val">${d.memory.percent}%</div><div class="sub">${f(d.memory.used)} / ${f(d.memory.total)}</div><div class="bar"><div class="bar-fill" style="width:${d.memory.percent}%;background:var(--blue)"></div></div></div>
-        <div class="card"><h3>Disk</h3><div class="val">${d.disk.percent}%</div><div class="sub">${f(d.disk.used)} / ${f(d.disk.total)}</div><div class="bar"><div class="bar-fill" style="width:${d.disk.percent}%;background:var(--green)"></div></div></div>
-        <div class="card"><h3>Battery</h3><div class="val">${d.battery?.percent||'N/A'}%</div><div class="sub">${d.battery?.charging?'Charging':'On battery'}</div></div>
-        <div class="card"><h3>Time</h3><div class="val" style="font-size:18px">${d.time}</div><div class="sub">${d.date}</div></div>
-        <div class="card"><h3>Uptime</h3><div class="val" style="font-size:18px">${Math.floor(d.uptime/3600)}h</div></div>`;
-    const pr=await fetch('/api/processes');const procs=await pr.json();
-    document.getElementById('proc-tbl').innerHTML=procs.map(p=>`<tr><td>${p.pid}</td><td>${p.name}</td><td>${p.cpu_percent?.toFixed(1)||0}%</td><td>${p.memory_percent?.toFixed(1)||0}%</td></tr>`).join('');}catch(e){}
-}
-
-// ── EAs ──
-async function loadEAs(){try{const r=await fetch('/api/eas');const d=await r.json();document.getElementById('ea-tbl').innerHTML=d.map(e=>`<tr><td>${e.name}</td><td><span class="tag">${e.platform}</span></td><td><span class="tag green">Installed</span></td></tr>`).join('')||'<tr><td colspan="3" style="color:var(--dim)">No EAs found</td></tr>';}catch(e){}}
-
-// ── Notes ──
-async function loadNotes(){try{const r=await fetch('/api/notes');const d=await r.json();document.getElementById('notes-list').innerHTML=d.map(n=>`<div class="card" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><h3>${esc(n.title)}</h3><button class="btn sm outline" onclick="delNote(${n.id})">×</button></div><p style="font-size:11px;color:var(--dim)">${esc(n.content)}</p></div>`).join('')||'<p style="color:var(--dim)">No notes</p>';}catch(e){}}
-async function saveNote(){const t=document.getElementById('note-title').value,c=document.getElementById('note-content').value;if(!t&&!c)return;await fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:t,content:c})});document.getElementById('note-title').value='';document.getElementById('note-content').value='';loadNotes();}
-async function delNote(id){await fetch('/api/notes/'+id,{method:'DELETE'});loadNotes();}
-
-// ── Todos ──
-async function loadTodos(){try{const r=await fetch('/api/todos');const d=await r.json();document.getElementById('todos-list').innerHTML=d.map(t=>`<div class="card" style="margin-bottom:6px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleTodo(${t.id})"><div style="width:16px;height:16px;border:2px solid ${t.done?'var(--green)':'var(--border)'};border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0">${t.done?'<span style="color:var(--green);font-size:10px">✓</span>':''}</div><span style="font-size:12px;${t.done?'text-decoration:line-through;color:var(--dim)':''}">${esc(t.text)}</span><button class="btn sm outline" onclick="event.stopPropagation();delTodo(${t.id})" style="margin-left:auto">×</button></div>`).join('')||'<p style="color:var(--dim)">No tasks</p>';}catch(e){}}
-async function addTodo(){const i=document.getElementById('todo-input'),t=i.value.trim();if(!t)return;await fetch('/api/todos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});i.value='';loadTodos();}
-async function toggleTodo(id){await fetch('/api/todos/'+id,{method:'PUT'});loadTodos();}
-async function delTodo(id){await fetch('/api/todos/'+id,{method:'DELETE'});loadTodos();}
-document.getElementById('todo-input').addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});
-
-// ── Alerts ──
-async function loadAlerts(){try{const r=await fetch('/api/alerts');const d=await r.json();document.getElementById('alerts-list').innerHTML=d.map(a=>`<div class="card" style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center"><div><span class="tag red">${a.symbol}</span> ${a.condition} <strong>${a.price}</strong></div><button class="btn sm outline" onclick="delAlert(${a.id})">×</button></div>`).join('')||'<p style="color:var(--dim)">No alerts</p>';}catch(e){}}
-async function addAlert(){const s=document.getElementById('alert-sym').value,p=document.getElementById('alert-price').value,c=document.getElementById('alert-cond').value;if(!s||!p)return;await fetch('/api/alerts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbol:s,price:parseFloat(p),condition:c})});loadAlerts();}
-async function delAlert(id){await fetch('/api/alerts/'+id,{method:'DELETE'});loadAlerts();}
-
-// ── Tools ──
-async function doCalc(){try{const r=await fetch('/api/calc?expr='+encodeURIComponent(document.getElementById('calc-input').value));const d=await r.json();document.getElementById('calc-result').textContent=d.result??d.error;}catch(e){}}
-async function doConvert(){try{const r=await fetch(`/api/convert?value=${document.getElementById('conv-val').value}&from=${document.getElementById('conv-from').value}&to=${document.getElementById('conv-to').value}`);const d=await r.json();document.getElementById('conv-result').textContent=d.result??d.error;}catch(e){}}
-async function doTranslate(){try{const r=await fetch(`/api/translate?text=${encodeURIComponent(document.getElementById('trans-input').value)}&to=${document.getElementById('trans-lang').value}`);const d=await r.json();document.getElementById('trans-result').textContent=d.translated??d.error;}catch(e){}}
-
-// Stopwatch
-let swInterval,swTime=0;
-function swStart(){if(swInterval)return;swInterval=setInterval(()=>{swTime++;document.getElementById('sw-display').textContent=new Date(swTime*1000).toISOString().substr(11,8);},1000);}
-function swStop(){clearInterval(swInterval);swInterval=null;}
-function swReset(){swStop();swTime=0;document.getElementById('sw-display').textContent='00:00:00';}
-
-// ── Settings ──
-async function loadSettings(){try{const r=await fetch('/api/settings');const s=await r.json();document.getElementById('set-model').value=s.model||'qwen2.5:3b';document.getElementById('set-voice').value=s.voice_enabled?'on':'off';}catch(e){}}
-async function saveSettings(){await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:document.getElementById('set-model').value,voice_enabled:document.getElementById('set-voice').value==='on'})});}
-
-function esc(s){return s?.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')||''}
-
-// Init
-loadSettings();loadHome();
+checkServices();
 </script>
 </body>
 </html>

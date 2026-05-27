@@ -182,16 +182,21 @@ def unmute():
     subprocess.run(["osascript", "-e", "set volume output muted false"])
     return "Unmuted."
 
+import shlex
+
 def run_shell(command):
     """Run a safe shell command and return output."""
     SAFE_COMMANDS = ['ls', 'pwd', 'whoami', 'date', 'uptime', 'df', 'du', 'top',
                      'ps', 'ifconfig', 'ping', 'traceroute', 'nslookup', 'dig',
                      'nmap', 'curl', 'wget', 'git', 'python3', 'node', 'npm']
-    cmd_base = command.split()[0] if command.split() else ""
+    parts = shlex.split(command)
+    if not parts:
+        return "Empty command."
+    cmd_base = parts[0]
     if cmd_base not in SAFE_COMMANDS:
         return f"Command {cmd_base} not in allowed list."
     try:
-        result = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=10)
+        result = subprocess.run(parts, capture_output=True, text=True, timeout=10)
         output = result.stdout + result.stderr
         return output[:500] if output else "No output."
     except subprocess.TimeoutExpired:
